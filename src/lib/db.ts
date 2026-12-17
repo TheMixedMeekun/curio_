@@ -1,0 +1,1 @@
+import {Pool} from "pg";declare global{var curioPool:Pool|undefined}export const db=global.curioPool??new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false},max:5});if(process.env.NODE_ENV!=="production")global.curioPool=db;
