@@ -1,0 +1,1 @@
+import {NextResponse} from "next/server";import {sql} from "@/lib/db";export async function GET(){const rows=await sql`select id,title,prompt,context from expedition_challenges where active=true order by created_at desc limit 20`;return NextResponse.json({challenges:rows});}
