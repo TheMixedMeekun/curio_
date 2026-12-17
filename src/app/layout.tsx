@@ -1,0 +1,1 @@
+import "./globals.css";export const metadata={title:"Curio â Stay curious. Keep discovering.",description:"A universe of curiosity, creativity and discovery."};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
