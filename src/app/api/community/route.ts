@@ -1,4 +1,4 @@
-import {NextResponse} from "next/server";
+import {headers} from "next/headers";import {NextResponse} from "next/server";
 import {auth} from "@/lib/auth-server";
 import {sql} from "@/lib/db";
 
@@ -10,7 +10,7 @@ export async function GET() {
   return NextResponse.json({posts:rows});
 }
 export async function POST(req:Request) {
-  const {data} = await auth.getSession();
+  const {data} = await auth.getSession({headers:await headers()});
   const user = data?.user;
   if (!user) return NextResponse.json({error:"Sign in to share a post."},{status:401});
   const b = await req.json();
