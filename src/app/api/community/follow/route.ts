@@ -1,1 +1,40 @@
-import {NextRequest,NextResponse} from "next/server";import {db} from "@/lib/db";import {requireUser} from "@/lib/auth";export async function POST(req:NextRequest){const uid=await requireUser(req);if(!uid)return NextResponse.json({error:"Sign in to follow."},{status:401});try{const {user_id}=await req.json();if(!user_id||user_id===uid)return NextResponse.json({error:"Choose another profile."},{status:400});const old=await db.query("SELECT 1 FROM public.user_follows WHERE follower_id=$1 AND following_id=$2",[uid,user_id]);if(old.rowCount){await db.query("DELETE FROM public.user_follows WHERE follower_id=$1 AND following_id=$2",[uid,user_id]);return NextResponse.json({following:false})}await db.query("INSERT INTO public.user_follows(follower_id,following_id) VALUES($1,$2)",[uid,user_id]);await db.query("INSERT INTO public.notifications(recipient_id,actor_id,kind,message) VALUES($1,$2,'follow','Someone started following you on Curio')",[user_id,uid]);return NextResponse.json({following:true})}catch{return NextResponse.json({error:"Could not follow."},{status:500})}}
+import { headers } from "next/headers";
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth-server";
+import { sql } from "@/lib/db";
+
+export async function POST(req: Request) {
+  const { data } = await auth.getSession({
+    query: {},
+    fetchOptions: { headers: await headers() }
+  });
+  const user = data?.user;
+  if (!user) {
+    return NextResponse.json({ error: "Sign in to follow." }, { status: 401 });
+  }
+
+  try {
+    const { user_id } = await req.json();
+    if (!user_id || user_id === user.id) {
+      return NextResponse.json({ error: "Choose another profile." }, { status: 400 });
+    }
+
+    const existing = await sql`select 1 from user_follows
+      where follower_id = ${user.id}::uuid and following_id = ${user_id}::uuid`;
+
+    if (existing.length) {
+      await sql`delete from user_follows
+        where follower_id = ${user.id}::uuid and following_id = ${user_id}::uuid`;
+      return NextResponse.json({ following: false });
+    }
+
+    await sql`insert into user_follows(follower_id, following_id)
+      values (${user.id}::uuid, ${user_id}::uuid)`;
+    await sql`insert into notifications(recipient_id, actor_id, kind, message)
+      values (${user_id}::uuid, ${user.id}::uuid, 'follow', 'Someone started following you on Curio')`;
+
+    return NextResponse.json({ following: true });
+  } catch {
+    return NextResponse.json({ error: "Could not update follow status." }, { status: 500 });
+  }
+}
