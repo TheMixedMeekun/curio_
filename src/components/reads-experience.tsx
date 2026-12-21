@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Story = { slug:string; title:string; category:string; genre:string; excerpt:string; minutes:number; tone:string; author:string; paragraphs:{heading?:string;text:string}[] };
 
@@ -107,6 +107,7 @@ export default function ReadsExperience(){
  const [comment,setComment]=useState("");
  const [comments,setComments]=useState<any[]>([]);
  const current=stories.find(s=>s.slug===selected);
+ useEffect(()=>{fetch("/api/saved-reads").then(r=>r.json()).then(d=>setSaved(d.saved||[])).catch(()=>{});},[]);
  const filtered=useMemo(()=>stories.filter(s=>(shelf==="All"||s.category.toLowerCase()===shelf.toLowerCase())&&(s.title+" "+s.excerpt+" "+s.genre).toLowerCase().includes(search.toLowerCase())),[shelf,search]);
  async function toggleSave(slug:string){const r=await fetch("/api/saved-reads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug})});const d=await r.json();if(!r.ok){setNotice(d.error||"Sign in to save this read.");return;}setSaved(v=>d.saved?[...v,slug]:v.filter(x=>x!==slug));setNotice(d.saved?"Saved to your shelf.":"Removed from your shelf.");}
  async function loadComments(slug:string){const r=await fetch("/api/read-comments?slug="+encodeURIComponent(slug));const d=await r.json();setComments(d.comments||[]);}
