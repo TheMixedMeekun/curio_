@@ -1,1 +1,2 @@
-import CurioApp from "@/components/curio-app";export default function Page(){return <CurioApp active="playground"/>}
+import PlaygroundExperience from "@/components/playground-experience";
+export default function Page(){return <PlaygroundExperience/>}
