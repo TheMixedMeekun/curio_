@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 const spaces=[
+ {href:"/discover",symbol:"✦",title:"Discover",copy:"Fresh ideas from around the world."},
  {href:"/reads",symbol:"✧",title:"Reads",copy:"Stories and ideas to get lost in."},
  {href:"/expeditions",symbol:"⌁",title:"Expeditions",copy:"Questions worth following."},
  {href:"/playground",symbol:"◉",title:"Playground",copy:"Little games for curious minds."},
