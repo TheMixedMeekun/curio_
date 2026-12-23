@@ -1,0 +1,1 @@
+import StoryStudio from "@/components/story-studio";export default function Page(){return <StoryStudio/>}
