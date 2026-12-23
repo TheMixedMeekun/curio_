@@ -12,7 +12,7 @@ const games:Game[]=[
 ];
 export default function PlaygroundExperience(){
 const [id,setId]=useState(games[0].id),g=useMemo(()=>games.find(x=>x.id===id)||games[0],[id]);
-const [n,setN]=useState(0),[pick,setPick]=useState(-1),[feedback,setFeedback]=useState(""),[done,setDone]=useState({}),[points,setPoints]=useState(0),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
+const [n,setN]=useState(0),[pick,setPick]=useState(-1),[feedback,setFeedback]=useState(""),[done,setDone]=useState<Record<string,number[]>>({}),[points,setPoints]=useState(0),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
 const solved=done[id]||[],q=g.qs[n],total=Object.values(done).reduce((a,v)=>a+v.length,0);
 function selectGame(next){setId(next);setN(0);setPick(-1);setFeedback("");}
 async function check(){if(pick<0||solved.includes(n)||busy)return;if(pick!==q[2]){setFeedback("Not quite. "+q[4]);return;}setDone(v=>({...v,[id]:[...(v[id]||[]),n]}));setFeedback("That's it! "+q[3]);setBusy(true);try{const r=await fetch("/api/playground/score",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game_slug:id,score:100,duration_seconds:30,result:{round:n}})});const d=await r.json();if(r.ok&&d.points){setPoints(p=>p+d.points);setNotice("✦ +"+d.points+" Curio points added.");}else if(!r.ok)setNotice(d.error||"Sign in to save points.");}catch{setNotice("Round complete. Points could not sync.");}finally{setBusy(false);}}
