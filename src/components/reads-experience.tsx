@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Story = { slug:string; title:string; category:string; genre:string; excerpt:string; minutes:number; tone:string; author:string; paragraphs:{heading?:string;text:string}[] };
+type PublishedStory = { slug:string; title:string; subtitle?:string|null; excerpt?:string|null; body:string; category:string; cover_image?:string|null; author_name?:string|null; reading_minutes?:number|null; featured?:boolean };
 
 const stories:Story[] = [
 {slug:"the-day-the-internet-went-quiet",title:"The Day the Internet Went Quiet",category:"FICTION & IMAGINATION",genre:"Speculative fiction",excerpt:"At 8:17 on a Tuesday morning, every screen in the city went blank. Then the pigeon on her balcony said, “You people are always in a hurry.”",minutes:12,tone:"lavender",author:"The Curio Fiction Desk",paragraphs:[
@@ -104,11 +105,14 @@ export default function ReadsExperience(){
  const [spacing,setSpacing]=useState(1.9);
  const [theme,setTheme]=useState<"paper"|"night"|"soft">("paper");
  const [notice,setNotice]=useState("");
+ const [publishedStories,setPublishedStories]=useState<Story[]>([]);
  const [comment,setComment]=useState("");
  const [comments,setComments]=useState<any[]>([]);
- const current=stories.find(s=>s.slug===selected);
+ const allStories=[...stories.filter(s=>!publishedStories.some(p=>p.slug===s.slug)),...publishedStories];
+ const current=allStories.find(s=>s.slug===selected);
+ useEffect(()=>{fetch("/api/stories").then(r=>r.ok?r.json():{stories:[]}).then(d=>{const mapped=(d.stories||[]).map((s:PublishedStory):Story=>({slug:s.slug,title:s.title,category:(s.category||"Curiosity Cabinet").toUpperCase(),genre:s.subtitle||s.category||"Curio Original",excerpt:s.excerpt||"",minutes:s.reading_minutes||5,tone:"blue",author:s.author_name||"Curio Writer",paragraphs:(s.body||"").split(/\n\s*\n/).map((text:string)=>({text})).filter((p:{text:string})=>p.text.trim())}));setPublishedStories(mapped);}).catch(()=>{});},[]);
  useEffect(()=>{fetch("/api/saved-reads").then(r=>r.json()).then(d=>setSaved(d.saved||[])).catch(()=>{});},[]);
- const filtered=useMemo(()=>stories.filter(s=>(shelf==="All"||s.category.toLowerCase()===shelf.toLowerCase())&&(s.title+" "+s.excerpt+" "+s.genre).toLowerCase().includes(search.toLowerCase())),[shelf,search]);
+ const filtered=useMemo(()=>allStories.filter(s=>(shelf==="All"||s.category.toLowerCase()===shelf.toLowerCase())&&(s.title+" "+s.excerpt+" "+s.genre).toLowerCase().includes(search.toLowerCase())),[shelf,search,publishedStories]);
  async function toggleSave(slug:string){const r=await fetch("/api/saved-reads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug})});const d=await r.json();if(!r.ok){setNotice(d.error||"Sign in to save this read.");return;}setSaved(v=>d.saved?[...v,slug]:v.filter(x=>x!==slug));setNotice(d.saved?"Saved to your shelf.":"Removed from your shelf.");}
  async function loadComments(slug:string){const r=await fetch("/api/read-comments?slug="+encodeURIComponent(slug));const d=await r.json();setComments(d.comments||[]);}
  async function openStory(slug:string){setSelected(slug);setNotice("");await loadComments(slug);window.scrollTo({top:0,behavior:"smooth"});}
