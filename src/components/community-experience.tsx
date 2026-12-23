@@ -1,14 +1,14 @@
 "use client";
 import {useEffect,useState} from "react";
 import styles from "./community-experience.module.css";
-type Post={id:string;body:string;author_id:string;username:string;created_at:string;reactions:number;reacted?:boolean};
+type Post={id:string;body:string;author_id:string;username:string;created_at:string;reactions:number;reacted?:boolean;following?:boolean};
 type Comment={id:string;body:string;parent_comment_id:string|null;username:string;created_at:string};
 export default function CommunityExperience(){
  const [feed,setFeed]=useState<"discover"|"following">("discover");
  const [posts,setPosts]=useState<Post[]>([]);const [draft,setDraft]=useState("");const [kind,setKind]=useState("thought");
  const [comments,setComments]=useState<Record<string,Comment[]>>({});const [open,setOpen]=useState<string|null>(null);const [replyTo,setReplyTo]=useState<string|null>(null);const [commentDraft,setCommentDraft]=useState("");
  const [notice,setNotice]=useState("");const [busy,setBusy]=useState(false);const [following,setFollowing]=useState<Record<string,boolean>>({});const [notifications,setNotifications]=useState<any[]>([]);const [showNotifs,setShowNotifs]=useState(false);
- async function load(){setBusy(true);try{const r=await fetch("/api/community?feed="+feed);const d=await r.json();setPosts(d.posts||[])}catch{setNotice("Could not load the community feed.")}finally{setBusy(false)}}
+ async function load(){setBusy(true);try{const r=await fetch("/api/community?feed="+feed);const d=await r.json();if(!r.ok){setPosts([]);setNotice(d.error||"Could not load this feed.");return}setPosts(d.posts||[]);setFollowing(Object.fromEntries((d.posts||[]).map((p:Post)=>[p.author_id,!!p.following])))}catch{setNotice("Could not load the community feed.")}finally{setBusy(false)}}
  useEffect(()=>{void load()},[feed]);
  async function loadComments(id:string){try{const r=await fetch("/api/community/"+id+"/comments");const d=await r.json();setComments(v=>({...v,[id]:d.comments||[]}));}catch{setNotice("Comments could not be loaded.")}}
  async function publish(){if(draft.trim().length<2)return;try{const r=await fetch("/api/community",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:draft,post_type:kind})});const d=await r.json();if(!r.ok){setNotice(d.error||"Sign in to share a post.");return}setDraft("");setNotice("Your thought is out in the universe ✦");setFeed("discover")}catch{setNotice("Your post could not be published.")}}
