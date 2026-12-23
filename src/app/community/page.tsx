@@ -1,1 +1,2 @@
-import CurioApp from "@/components/curio-app";export default function Page(){return <CurioApp active="community"/>}
+import CommunityExperience from "@/components/community-experience";
+export default function Page(){return <CommunityExperience/>}
