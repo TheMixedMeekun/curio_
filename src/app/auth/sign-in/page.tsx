@@ -1,11 +1,12 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 import {authClient} from "@/lib/auth-client";
 
 export default function SignInPage(){
  const router=useRouter();
- const [mode,setMode]=useState<"signin"|"signup">(()=>typeof window!=="undefined"&&new URLSearchParams(window.location.search).get("mode")==="signup"?"signup":"signin");
+ const [mode,setMode]=useState<"signin"|"signup">("signin");
+ useEffect(()=>{if(new URLSearchParams(window.location.search).get("mode")==="signup")setMode("signup");},[]);
  const [name,setName]=useState("");
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
