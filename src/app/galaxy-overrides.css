@@ -24,3 +24,11 @@
 .welcome-signup{font:11px 'DM Sans',sans-serif;color:#a9a2b8;margin:28px 0 0}.welcome-signup a{color:#e2ca93;text-decoration:none;border-bottom:1px solid #e2ca9366;padding-bottom:2px}
 .welcome-footer{width:min(1120px,88%);margin:0 auto;padding:18px 0 23px;border-top:1px solid #ffffff18;text-align:center;color:#918ba5;font:9px 'DM Sans',sans-serif}.welcome-footer span{color:#e0c68e;font-weight:700;margin-right:8px}
 @media(max-width:650px){.welcome-nav{height:64px;width:calc(100% - 36px)}.welcome-tagline{font-size:6px;letter-spacing:1px}.welcome-brand{font-size:22px}.welcome-account{font-size:10px}.welcome-main{width:calc(100% - 34px);padding:48px 0 35px}.welcome-orbit{width:54px;height:54px;margin-bottom:18px}.welcome-main h1{font-size:44px;letter-spacing:-1.3px}.welcome-intro{font-size:12px}.welcome-spaces{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:32px}.welcome-space{min-height:126px;padding:15px 13px}.welcome-space-name{font-size:19px}.welcome-space-copy{font-size:9px}.welcome-signup{margin-top:23px;font-size:10px}.welcome-footer{width:calc(100% - 36px);font-size:8px}}
+
+/* Combined Discover + Reads home card */
+.welcome-space-combo{grid-column:span 2;min-height:170px;background:linear-gradient(125deg,#282343,#182039 72%,#1c2a43)}
+.welcome-combo-links{display:flex;gap:10px;width:100%;margin-top:auto;padding-top:15px}
+.welcome-combo-links a{flex:1;display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid #ffffff30;border-radius:4px;color:#f2eafa;text-decoration:none;font:600 11px 'DM Sans',sans-serif;background:#ffffff0a}
+.welcome-combo-links a span{color:#dfc58d}
+.welcome-combo-links a:hover{border-color:#d8bf8877;background:#ffffff14}
+@media(max-width:650px){.welcome-space-combo{grid-column:span 2;min-height:190px}.welcome-combo-links{gap:8px}.welcome-combo-links a{padding:11px 10px;font-size:11px}}
