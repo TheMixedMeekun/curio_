@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {sql} from "@/lib/db";
+export async function GET(){const stories=await sql`select slug,title,subtitle,excerpt,body,category,cover_image,author_name,reading_minutes,featured,published_at from curio_stories where status='published' or (status='scheduled' and scheduled_at<=now()) order by featured desc,published_at desc limit 100`;return NextResponse.json({stories});}
