@@ -1,1 +1,2 @@
-import CurioApp from "@/components/curio-app";export default function Page(){return <CurioApp active="home"/>}
+import GalaxyHome from "@/components/galaxy-home";
+export default function Page(){return <GalaxyHome/>}
