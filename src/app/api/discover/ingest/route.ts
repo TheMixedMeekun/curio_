@@ -18,7 +18,7 @@ export async function POST(req:Request){
   const result={source:source.name,fetched:0,added:0,duplicates:0,errors:[] as string[]};
   try{
    const feedUrl=new URL(source.feed_url);
-   if(feedUrl.protocol!=="https:"||!["www.nasa.gov","nasa.gov"].includes(feedUrl.hostname))throw new Error("Feed host is not on Curio's approved source allowlist.");
+   if(feedUrl.protocol!=="https:"||!["www.nasa.gov","nasa.gov","rss.punchng.com","www.bellanaija.com","bellanaija.com","www.theonion.com","theonion.com"].includes(feedUrl.hostname))throw new Error("Feed host is not on Curio's source allowlist.");
    const response=await fetch(feedUrl.toString(),{headers:{"User-Agent":"CurioDiscover/1.0 (+https://curio.example; RSS reader)","Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(12000),cache:"no-store"});
    if(!response.ok)throw new Error("Feed returned HTTP "+response.status);
    const xml=await response.text();
