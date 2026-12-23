@@ -1,1 +1,2 @@
-import CurioApp from "@/components/curio-app";export default function Page(){return <CurioApp active="expeditions"/>}
+import ExpeditionsExperience from "@/components/expeditions-experience";
+export default function Page(){return <ExpeditionsExperience/>}
