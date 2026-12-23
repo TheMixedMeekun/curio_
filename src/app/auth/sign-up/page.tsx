@@ -1,2 +1,2 @@
-import {redirect} from "next/navigation";
-export default function SignUpPage(){redirect("/auth/sign-in?mode=signup");}
+import AuthForm from "@/components/auth-form";
+export default function SignUpPage(){return <AuthForm initialMode="signup"/>}
