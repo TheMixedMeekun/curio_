@@ -10,7 +10,7 @@
 .welcome-home:after{background:radial-gradient(ellipse at 50% 55%,transparent 15%,#090d1d88 100%)}
 .welcome-nav{height:76px;width:min(1120px,88%);margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:relative;z-index:2}
 .welcome-brand{font:700 25px 'DM Sans',sans-serif;letter-spacing:-1.5px;color:#fff;text-decoration:none}.welcome-brand span{color:#d8bf88}
-.welcome-tagline{font:600 8px 'DM Sans',sans-serif;letter-spacing:2px;color:#aaa2bd}.welcome-account{color:#e4d1a5;text-decoration:none;font:500 11px 'DM Sans',sans-serif}
+.welcome-nav-actions{display:flex;align-items:center;gap:16px}.welcome-tagline{font:600 8px 'DM Sans',sans-serif;letter-spacing:2px;color:#aaa2bd}.welcome-account{color:#e4d1a5;text-decoration:none;font:500 11px 'DM Sans',sans-serif}
 .welcome-main{width:min(900px,90%);margin:0 auto;padding:65px 0 45px;text-align:center;position:relative}
 .welcome-orbit{width:64px;height:64px;border:1px solid #cbb88d66;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 0 50px #bba2e51c,inset 0 0 30px #c5a4e51c;color:#e2ca93;font-size:23px}
 .welcome-kicker{font:600 8px 'DM Sans',sans-serif;letter-spacing:2.5px;color:#b9a9d1}
