@@ -1,0 +1,1 @@
+import DiscoverAdminPanel from "@/components/discover-admin-panel";\nexport default function Page(){return <DiscoverAdminPanel/>}\n
