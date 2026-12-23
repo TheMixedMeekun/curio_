@@ -1,0 +1,1 @@
+import DiscoverFeed from "@/components/discover-feed";\nexport default function Page(){return <DiscoverFeed/>}\n
