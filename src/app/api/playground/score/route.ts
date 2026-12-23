@@ -10,5 +10,5 @@ export async function POST(req:Request){
  inserted as (insert into playground_sessions(user_id,game_slug,score,duration_seconds,result) select ${user.id}::uuid,${game},100,${duration},${result}::jsonb from lock where not exists(select 1 from existing) returning id),
  points as (insert into user_points(user_id,total_points,level) select ${user.id}::uuid,10,1 from inserted on conflict(user_id) do update set total_points=user_points.total_points+10,level=greatest(1,1+floor((user_points.total_points+10)/250)::int),updated_at=now() returning total_points)
  select (select count(*)::int from inserted) awarded,(select total_points from points) total_points`;
- const awarded=rows[0]?.awarded===1;return NextResponse.json({ok:true,points:awarded?10:0,total_points:rows[0]?.total_points??null,alreadyCompleted:!awarded});
+ const awarded=Number(rows[0]?.awarded)===1;return NextResponse.json({ok:true,points:awarded?10:0,total_points:rows[0]?.total_points??null,alreadyCompleted:!awarded});
 }
