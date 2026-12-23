@@ -1,5 +1,5 @@
 import {headers} from "next/headers";import {NextResponse} from "next/server";import {auth} from "@/lib/auth-server";import {sql} from "@/lib/db";
-const games=["curio-word-vault","curio-memory-orbit","curio-pattern-lab"];
+const games=["curio-word-vault","curio-memory-orbit","curio-pattern-lab","curio-map-detective","curio-codebreaker","curio-science-lab","curio-word-web","curio-pattern-spotter","curio-expedition-casefile"];
 export async function POST(req:Request){
  const {data}=await auth.getSession({query:{},fetchOptions:{headers:await headers()}});const user=data?.user;if(!user)return NextResponse.json({error:"Sign in to save your score."},{status:401});
  const b=await req.json();const game=String(b.game_slug||"");const round=Number(b.result?.round);
