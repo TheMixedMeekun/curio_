@@ -1,25 +1,20 @@
 "use client";
-import { useEffect, useState } from "react";
+import {useEffect,useState} from "react";
 import Link from "next/link";
-import { authClient } from "@/lib/auth-client";
-
-export default function Profile() {
-  const [u, setU] = useState<any>(null);
-  useEffect(() => {
-    authClient.getSession({ query: {} })
-      .then((r: any) => setU(r.data?.user || null))
-      .catch(() => {});
-  }, []);
-  return (
-    <main className="universe-page">
-      <section className="universe-hero">
-        <p className="eyebrow">YOUR CONSTELLATION</p>
-        <h1>{u ? u.name : "Your Curio profile"}<br /><em>is taking shape.</em></h1>
-        <p>{u ? u.email : "Sign in to see your profile, activity, followers and Curiosity Points."}</p>
-        <Link className="primary-link" href={u ? "/community" : "/auth/sign-in"}>
-          {u ? "Visit the Commons" : "Sign in or create an account"} ↗
-        </Link>
-      </section>
-    </main>
-  );
+import styles from "./profile.module.css";
+type ProfileData={user:any;profile:any;stats:{posts:number;saved:number;followers:number;following:number};posts:any[];saved:any[];followers:any[];following:any[]};
+export default function Profile(){
+ const [data,setData]=useState<ProfileData|null>(null);const [tab,setTab]=useState("activity");const [username,setUsername]=useState("");const [bio,setBio]=useState("");const [editing,setEditing]=useState(false);const [notice,setNotice]=useState("");const [busy,setBusy]=useState(false);
+ async function load(){const r=await fetch("/api/profile",{cache:"no-store"});const d=await r.json();if(r.ok){setData(d);setUsername(d.profile?.username||d.user?.name||"");setBio(d.profile?.bio||"");}else setData(null);}
+ useEffect(()=>{void load()},[]);
+ async function save(e:React.FormEvent){e.preventDefault();setBusy(true);try{const r=await fetch("/api/profile",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,bio})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not update profile.");setNotice("Profile updated.");setEditing(false);await load();}catch(e){setNotice(e instanceof Error?e.message:"Could not update profile.");}finally{setBusy(false)}}
+ if(!data)return <main className={styles.page}><section className={styles.hero}><small>YOUR CURIO SPACE</small><h1>Your corner<br/><em>of the universe.</em></h1><p>Sign in to see your posts, saved reads and the people in your circle.</p><Link href="/auth/sign-in">Sign in to Curio ↗</Link></section></main>;
+ const tabs=[["activity","Activity"],["saved","Saved"],["followers","Followers"],["following","Following"]];
+ return <main className={styles.page}><section className={styles.hero}><div className={styles.avatar}>{(data.profile?.username||data.user?.name||"C").slice(0,1).toUpperCase()}</div><small>YOUR CURIO PROFILE</small><h1>{data.profile?.username||data.user?.name||"Curious mind"}</h1><p>{data.profile?.bio||"A curious mind finding its place in the universe."}</p><button onClick={()=>setEditing(!editing)}>Edit profile</button>{editing&&<form className={styles.edit} onSubmit={save}><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} maxLength={32} required/></label><label>Bio<textarea value={bio} onChange={e=>setBio(e.target.value)} maxLength={180}/></label><button disabled={busy}>{busy?"Saving…":"Save changes"}</button></form>}{notice&&<p role="status">{notice}</p>}</section>
+ <section className={styles.stats}><div><strong>{data.stats.posts}</strong><span>Posts</span></div><div><strong>{data.stats.saved}</strong><span>Saved</span></div><div><strong>{data.stats.followers}</strong><span>Followers</span></div><div><strong>{data.stats.following}</strong><span>Following</span></div></section>
+ <nav className={styles.tabs}>{tabs.map(([key,label])=><button key={key} className={tab===key?styles.active:""} onClick={()=>setTab(key)}>{label}</button>)}</nav>
+ <section className={styles.content}>{tab==="activity"&&(data.posts.length?data.posts.map(p=><article className={styles.card} key={p.id}><small>{p.post_type||"Thought"} · {new Date(p.created_at).toLocaleDateString()}</small><p>{p.body}</p></article>):<p className={styles.empty}>Your community posts will appear here when you share them.</p>)}
+ {tab==="saved"&&(data.saved.length?data.saved.map(x=><article className={styles.card} key={x.read_slug}><small>SAVED READ</small><strong>{x.title||x.read_slug}</strong><p>{x.excerpt||"A read saved to your Curio library."}</p><Link href="/reads">Open Reads ↗</Link></article>):<p className={styles.empty}>Reads you save will gather here.</p>)}
+ {tab==="followers"&&(data.followers.length?data.followers.map(x=><article className={styles.person} key={x.user_id}><span>{(x.username||"C").slice(0,1).toUpperCase()}</span><strong>{x.username||"Curious mind"}</strong></article>):<p className={styles.empty}>Your followers will appear here.</p>)}
+ {tab==="following"&&(data.following.length?data.following.map(x=><article className={styles.person} key={x.user_id}><span>{(x.username||"C").slice(0,1).toUpperCase()}</span><strong>{x.username||"Curious mind"}</strong></article>):<p className={styles.empty}>People you follow will appear here.</p>)}</section></main>;
 }
