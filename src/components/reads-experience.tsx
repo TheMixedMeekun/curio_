@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 type Story = { slug:string; title:string; category:string; genre:string; excerpt:string; minutes:number; tone:string; author:string; paragraphs:{heading?:string;text:string}[] };
 type PublishedStory = { slug:string; title:string; subtitle?:string|null; excerpt?:string|null; body:string; category:string; cover_image?:string|null; author_name?:string|null; reading_minutes?:number|null; featured?:boolean };
+type DiscoveryItem = {id:string;title:string;excerpt:string;category:string;source_name:string;source_url:string;canonical_url:string;published_at?:string};
 
 const stories:Story[] = [
 {slug:"the-day-the-internet-went-quiet",title:"The Day the Internet Went Quiet",category:"FICTION & IMAGINATION",genre:"Speculative fiction",excerpt:"At 8:17 on a Tuesday morning, every screen in the city went blank. Then the pigeon on her balcony said, “You people are always in a hurry.”",minutes:12,tone:"lavender",author:"The Curio Fiction Desk",paragraphs:[
@@ -154,9 +155,11 @@ const stories:Story[] = [
 
 ];
 
-const shelves = ["All","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","Drama & Human Stories","History & True Stories","Psychology & The Mind","Science & Discovery"];
+const shelves = ["All","Discoveries","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","Drama & Human Stories","History & True Stories","Psychology & The Mind","Science & Discovery"];
 export default function ReadsExperience(){
  const [selected,setSelected]=useState<string|null>(null);
+ const [selectedDiscovery,setSelectedDiscovery]=useState<DiscoveryItem|null>(null);
+ const [discoveries,setDiscoveries]=useState<DiscoveryItem[]>([]);
  const [shelf,setShelf]=useState("All");
  const [search,setSearch]=useState("");
  const [saved,setSaved]=useState<string[]>([]);
@@ -169,17 +172,29 @@ export default function ReadsExperience(){
  const [comments,setComments]=useState<any[]>([]);
  const allStories=[...stories.filter(s=>!publishedStories.some(p=>p.slug===s.slug)),...publishedStories];
  const current=allStories.find(s=>s.slug===selected);
+ const visibleDiscoveries=useMemo(()=>discoveries.filter(d=>(shelf==="All"||shelf==="Discoveries")&&(d.title+" "+d.excerpt+" "+d.category+" "+d.source_name).toLowerCase().includes(search.toLowerCase())),[discoveries,shelf,search]);
+ useEffect(()=>{fetch("/api/discover").then(r=>r.ok?r.json():{items:[]}).then(d=>setDiscoveries(d.items||[])).catch(()=>{});},[]);
  useEffect(()=>{fetch("/api/stories").then(r=>r.ok?r.json():{stories:[]}).then(d=>{const mapped=(d.stories||[]).map((s:PublishedStory):Story=>({slug:s.slug,title:s.title,category:(s.category||"Curiosity Cabinet").toUpperCase(),genre:s.subtitle||s.category||"Curio Original",excerpt:s.excerpt||"",minutes:s.reading_minutes||5,tone:"blue",author:s.author_name||"Curio Writer",paragraphs:(s.body||"").split(/\n\s*\n/).map((text:string)=>({text})).filter((p:{text:string})=>p.text.trim())}));setPublishedStories(mapped);}).catch(()=>{});},[]);
  useEffect(()=>{fetch("/api/saved-reads").then(r=>r.json()).then(d=>setSaved(d.saved||[])).catch(()=>{});},[]);
  const filtered=useMemo(()=>allStories.filter(s=>(shelf==="All"||s.category.toLowerCase()===shelf.toLowerCase())&&(s.title+" "+s.excerpt+" "+s.genre).toLowerCase().includes(search.toLowerCase())),[shelf,search,publishedStories]);
  async function toggleSave(slug:string){const r=await fetch("/api/saved-reads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug})});const d=await r.json();if(!r.ok){setNotice(d.error||"Sign in to save this read.");return;}setSaved(v=>d.saved?[...v,slug]:v.filter(x=>x!==slug));setNotice(d.saved?"Saved to your shelf.":"Removed from your shelf.");}
  async function loadComments(slug:string){const r=await fetch("/api/read-comments?slug="+encodeURIComponent(slug));const d=await r.json();setComments(d.comments||[]);}
- async function openStory(slug:string){setSelected(slug);setNotice("");await loadComments(slug);window.scrollTo({top:0,behavior:"smooth"});}
+ async function openStory(slug:string){setSelected(slug);setSelectedDiscovery(null);setNotice("");await loadComments(slug);window.scrollTo({top:0,behavior:"smooth"});}
+ function openDiscovery(item:DiscoveryItem){setSelected(null);setSelectedDiscovery(item);setComments([]);setNotice("");window.scrollTo({top:0,behavior:"smooth"});}
  async function postComment(){if(!current||comment.trim().length<2)return;const r=await fetch("/api/read-comments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({slug:current.slug,body:comment.trim()})});const d=await r.json();if(!r.ok){setNotice(d.error||"Sign in to join the discussion.");return;}setComment("");await loadComments(current.slug);setNotice("Your thought has joined the discussion.");}
  return <section className="reads-experience">
  {notice&&<button className="reads-notice" onClick={()=>setNotice("")}>{notice} ×</button>}
- {current?<article className={"long-reader theme-"+theme}>
- <button className="reads-back" onClick={()=>setSelected(null)}>← Back to the Reading Room</button>
+ {selectedDiscovery?<article className={"long-reader theme-"+theme}>
+ <button className="reads-back" onClick={()=>setSelectedDiscovery(null)}>← Back to Reads</button>
+ <div className="long-cover theme-soft"><span>✦</span><small>CURIO DISCOVERIES · {selectedDiscovery.category}</small></div>
+ <div className="long-meta">DISCOVERY · {selectedDiscovery.published_at?new Date(selectedDiscovery.published_at).toLocaleDateString():"Recently added"} · From {selectedDiscovery.source_name}</div>
+ <h2>{selectedDiscovery.title}</h2>
+ <p className="long-deck">{selectedDiscovery.excerpt||"A new discovery selected for curious minds."}</p>
+ <div className="long-copy"><h3>A discovery worth following</h3><p>This item was selected for Curio because it offers something interesting to explore. The preview above is the excerpt supplied through the publisher's feed. Curio keeps the discovery, its context and its source together here, rather than sending you away just to open a separate Discover site.</p><p>For the publisher's complete article and any additional reporting, use the original-source link below. Curio only displays the short feed excerpt unless the publisher has granted permission for more content to be republished.</p></div>
+ <div className="end-note"><span>✦ KEEP EXPLORING</span><h3>One discovery can lead to another.</h3><p>Browse more discoveries and Curio stories without leaving the Reading Room.</p><button className="primary-btn" onClick={()=>setSelectedDiscovery(null)}>Back to all Reads ↗</button></div>
+ <section className="long-discussion"><h3>Original source</h3><p>Publisher: {selectedDiscovery.source_name}</p><a className="discovery-source-link" href={selectedDiscovery.canonical_url} target="_blank" rel="noreferrer">Visit the original article ↗</a></section>
+ </article>:current?<article className={"long-reader theme-"+theme}>
+ <button className="reads-back" onClick={()=>setSelected(null)}>← Back to Reads</button>
  <div className={"long-cover "+current.tone}><span>✧</span><small>CURIO ORIGINALS · {current.category}</small></div>
  <div className="long-meta">{current.genre} · {current.minutes} minute read · By {current.author}</div>
  <h2>{current.title}</h2><p className="long-deck">{current.excerpt}</p>
@@ -188,11 +203,11 @@ export default function ReadsExperience(){
  <div className="end-note"><span>✦ YOU MADE IT TO THE END</span><h3>Curiosity doesn't stop at the last paragraph.</h3><p>What question did this leave you with? What would you add, challenge or explore next?</p></div>
  <section className="long-discussion"><h3>Leave a thought</h3><p>Join the conversation. Be curious and kind.</p><textarea value={comment} onChange={e=>setComment(e.target.value)} placeholder="What stayed with you? What did you disagree with?"/><button className="primary-btn" onClick={postComment}>Post your thought ↗</button>{comments.map((c:any)=><div className="long-comment" key={c.id}><strong>{c.username||"Curious mind"}</strong><p>{c.body}</p><small>{c.created_at?new Date(c.created_at).toLocaleDateString():""}</small></div>)}</section>
  </article>:<>
- <div className="reads-hero"><div className="eyebrow">THE READING ROOM · CURIO ORIGINALS</div><h1>Stories with <em>something to say.</em></h1><p>Get lost in a story. Follow a strange question. Learn something you didn't know you needed. Stay a little longer.</p><div className="reads-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search stories, ideas and rabbit holes…"/><span>⌕</span></div></div>
+ <div className="reads-hero"><div className="eyebrow">THE CURIO READING ROOM</div><h1>Discover. Read. <em>Wonder.</em></h1><p>Original stories, curious finds, culture, comedy and ideas worth following — all in one place.</p><div className="reads-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search stories, ideas and rabbit holes…"/><span>⌕</span></div></div>
  <div className="reads-spotlight"><div><span className="eyebrow">THIS WEEK'S FEATURE</span><h2>The Day the Internet Went Quiet</h2><p>A curious little speculative story about technology, attention and the people standing right beside us.</p><button onClick={()=>openStory("the-day-the-internet-went-quiet")}>Enter the story ↗</button></div><div className="spotlight-orbit">✧</div></div>
  <div className="reads-shelves">{shelves.map(s=><button key={s} className={shelf===s?"shelf-active":""} onClick={()=>setShelf(s)}>{s}</button>)}</div>
- <div className="reads-count">{filtered.length} reads to explore <span>Fiction, true stories, essays and explainers</span></div>
- <div className="rich-reads-grid">{filtered.map((s,i)=><article className="rich-read-card" key={s.slug}><div className={"rich-cover "+s.tone}><span>{["✧","⌁","☼","◌","✳"][i%5]}</span><small>CURIO / {String(i+1).padStart(2,"0")}</small></div><div className="rich-card-copy"><span className="eyebrow">{s.category}</span><h3>{s.title}</h3><p>{s.excerpt}</p><div><small>{s.genre} · {s.minutes} min</small><button onClick={()=>openStory(s.slug)}>Read now ↗</button><button className="save-read" onClick={()=>toggleSave(s.slug)}>{saved.includes(s.slug)?"★":"☆"}</button></div></div></article>)}</div>
+ <div className="reads-count">{filtered.length+visibleDiscoveries.length} reads to explore <span>Curio originals and selected discoveries</span></div>
+ <div className="rich-reads-grid">{visibleDiscoveries.map((d,i)=><article className="rich-read-card discovery-read-card" key={"discovery-"+d.id}><div className="rich-cover discovery-cover"><span>✦</span><small>CURIO DISCOVERY / {String(i+1).padStart(2,"0")}</small></div><div className="rich-card-copy"><span className="eyebrow">DISCOVERY · {d.category}</span><h3>{d.title}</h3><p>{d.excerpt}</p><div><small>{d.source_name} · {d.published_at?new Date(d.published_at).toLocaleDateString():"Recently added"}</small><button onClick={()=>openDiscovery(d)}>Read on Curio ↗</button></div></div></article>)}{shelf!=="Discoveries"&&filtered.map((s,i)=><article className="rich-read-card" key={s.slug}><div className={"rich-cover "+s.tone}><span>{["✧","⌁","☼","◌","✳"][i%5]}</span><small>CURIO / {String(i+1).padStart(2,"0")}</small></div><div className="rich-card-copy"><span className="eyebrow">{s.category}</span><h3>{s.title}</h3><p>{s.excerpt}</p><div><small>{s.genre} · {s.minutes} min</small><button onClick={()=>openStory(s.slug)}>Read now ↗</button><button className="save-read" onClick={()=>toggleSave(s.slug)}>{saved.includes(s.slug)?"★":"☆"}</button></div></div></article>)}</div>
  <div className="reads-bottom-note"><span>✦</span><h2>One more page?</h2><p>Good stories make room for questions. Good questions lead somewhere unexpected.</p></div>
  </>}
  </section>;
