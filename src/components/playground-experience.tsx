@@ -86,7 +86,7 @@ const extraQuestions:Record<string,Question[][]>={
 ],
 [
 {q:"A statement is true: 'All members of the choir can sing.' Which conclusion is valid?",options:["Everyone who sings is in the choir","A choir member can sing","No one outside the choir can sing","All singers are choir members"],answer:1,why:"The original statement only guarantees that choir members can sing.",hint:"Do not reverse the original statement."},
-{q:"A number is doubled, then 7 is subtracted to give 19. What is the number?",options:["10","11","12","13"],answer:2,why:"Add 7 to get 26, then divide by 2 to get 13. Correction: the number is 13.",hint:"Undo subtraction first, then undo doubling."}
+{q:"A number is doubled, then 7 is subtracted to give 19. What is the number?",options:["10","11","12","13"],answer:3,why:"Add 7 to get 26, then divide by 2 to get 13.",hint:"Undo subtraction first, then undo doubling."}
 ]],
 "curio-science-lab":[
 [
