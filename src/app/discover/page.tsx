@@ -1,2 +1,2 @@
-import DiscoverFeed from "@/components/discover-feed";
-export default function Page(){return <DiscoverFeed/>}
+import {redirect} from "next/navigation";
+export default function Page(){redirect("/reads");}
