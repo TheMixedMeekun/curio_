@@ -13,7 +13,7 @@ export async function POST(req:Request){
   const t=rows[0];const related=Array.isArray(t.related_articles)?t.related_articles:[];
   const title="What to know about "+t.title;
   const slug=("trend-"+String(t.title).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)+"-"+String(t.id).slice(0,8)).slice(0,90);
-  const refs=related.map((x:any)=>"- "+String(x.title||"Related report")+" — "+String(x.publisher||"Publisher")+" — "+String(x.url||"")).join("\\n");
+  const refs=related.map((x:any)=>"- "+String(x.title||"Related report")+" — "+String(x.publisher||"Publisher")+" — "+String(x.url||"")).join("\n");
   const body=[
    "EDITORIAL DRAFT — complete fact-checking and writing before publication.",
    "This topic is currently trending in "+t.region+". Google Trends lists approximate search interest as "+(t.approx_traffic||"not provided")+". Search interest indicates attention; it does not verify any claim or explain why people are searching.",
@@ -27,7 +27,7 @@ export async function POST(req:Request){
    "- Add local relevance where appropriate.",
    "- Link to original reporting; do not copy publisher articles.",
    "- Update or withdraw the piece if important facts change."
-  ].join("\\n\\n");
+  ].join("\n\n");
   const saved=await sql`insert into curio_stories(slug,title,subtitle,excerpt,body,category,author_name,reading_minutes,status,featured,created_by) values(${slug},${title},${"Trending topic · "+t.region},${"An editorial draft based on a topic currently attracting search interest in "+t.region+". Complete the fact-check and original explanation before publishing."},${body},'Trending Now','Curio Editorial',4,'draft',false,${user.id}::uuid) on conflict(slug) do nothing returning id,slug,title,status`;
   if(!saved.length)return NextResponse.json({error:"A draft for this topic may already exist."},{status:409});
   return NextResponse.json({ok:true,draft:saved[0]});
