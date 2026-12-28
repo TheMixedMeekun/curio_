@@ -1,0 +1,7 @@
+import {headers} from "next/headers";
+import {NextResponse} from "next/server";
+import {auth} from "@/lib/auth-server";
+import {sql} from "@/lib/db";
+async function admin(){const {data}=await auth.getSession({query:{},fetchOptions:{headers:await headers()}});const u=data?.user;if(!u)return false;const rows=await sql`select role from neon_auth."user" where id=${u.id}::uuid limit 1`;return rows[0]?.role==="admin";}
+export async function GET(){if(!await admin())return NextResponse.json({error:"Administrator access required."},{status:403});const topics=await sql`select id,title,region,approx_traffic,trend_started_at,related_articles,status,created_at from curio_trend_topics order by case status when 'review' then 0 when 'published' then 1 else 2 end,trend_started_at desc nulls last limit 250`;return NextResponse.json({topics});}
+export async function POST(req:Request){if(!await admin())return NextResponse.json({error:"Administrator access required."},{status:403});const b=await req.json();const id=String(b.id||"");const status=b.status==="published"?"published":b.status==="rejected"?"rejected":"";if(!id||!status)return NextResponse.json({error:"Choose a topic and a valid review action."},{status:400});const rows=await sql`update curio_trend_topics set status=${status},updated_at=now() where id=${id}::uuid returning id,title,status`;if(!rows.length)return NextResponse.json({error:"Topic not found."},{status:404});return NextResponse.json({ok:true,topic:rows[0]});}
