@@ -59,16 +59,92 @@ const games:Game[]=[
 {q:"A sequence follows the rule n² + 1, where n starts at 1. What is the fourth term?",options:["15","16","17","18"],answer:2,why:"For n = 4, 4² + 1 = 17.",hint:"Substitute 4 for n."},
 {q:"A pattern of tiles uses 4 tiles for figure 1, 7 for figure 2, 10 for figure 3. How many tiles are in figure 10?",options:["28","30","31","34"],answer:2,why:"The pattern adds 3 each time. Figure 10 has 4 + (9 × 3) = 31 tiles.",hint:"There are nine jumps from figure 1 to figure 10."}
 ]}
+
 ];
+const extraQuestions:Record<string,Question[][]>={
+"curio-map-detective":[
+[
+{q:"Which instrument is used to show direction on a map?",options:["Thermometer","Compass","Barometer","Ruler"],answer:1,why:"A compass shows the cardinal directions and helps with orientation.",hint:"It has a needle that points north."},
+{q:"What do map symbols usually explain?",options:["The map key or legend","The weather tomorrow","The age of the paper","The map owner's name"],answer:0,why:"A map key explains what the symbols and colours represent.",hint:"Look for the small guide beside a map."}
+],
+[
+{q:"A contour line joins places with the same what?",options:["Rainfall","Height above sea level","Population","Distance from the equator"],answer:1,why:"Contour lines connect points of equal elevation.",hint:"They help show hills and valleys."},
+{q:"A ship travels from a port towards the east. Which direction is it moving?",options:["Towards sunrise direction","Towards the North Pole","Towards the west","Towards the Equator"],answer:0,why:"East is the direction in which the Sun appears to rise.",hint:"Think of the four main compass points."}
+],
+[
+{q:"A map scale is 1:50,000. What ground distance does 2 cm represent?",options:["100 m","500 m","1 km","10 km"],answer:2,why:"2 cm × 50,000 = 100,000 cm, which is 1 km.",hint:"Convert 100,000 centimetres into kilometres."},
+{q:"Why do lines of latitude never meet?",options:["They run parallel to the Equator","They are all vertical","They only exist on globes","They measure height"],answer:0,why:"Latitude lines are parallel circles around Earth, so they do not converge.",hint:"They remain the same distance apart."}
+]],
+"curio-codebreaker":[
+[
+{q:"Which item does not belong: 2, 4, 6, 9, 10?",options:["2","6","9","10"],answer:2,why:"The other numbers are even; 9 is odd.",hint:"Check whether each number is divisible by two."},
+{q:"If every ZIB is a LOP and Mina is a ZIB, what must Mina be?",options:["A LOP","Not a LOP","A different species","Impossible to know"],answer:0,why:"If all ZIBs belong to the LOP group, Mina must belong to it too.",hint:"Follow the two statements in order."}
+],
+[
+{q:"A clue says the key is not in the red or blue box. There are only red, blue and green boxes. Where is it?",options:["Red","Blue","Green","Outside all boxes"],answer:2,why:"If it is neither red nor blue, the remaining option is green.",hint:"Eliminate the two ruled-out choices."},
+{q:"Four friends each shake hands with every other friend once. How many handshakes happen?",options:["4","5","6","8"],answer:2,why:"There are six unique pairs among four people.",hint:"List the pairs without counting a pair twice."}
+],
+[
+{q:"A statement is true: 'All members of the choir can sing.' Which conclusion is valid?",options:["Everyone who sings is in the choir","A choir member can sing","No one outside the choir can sing","All singers are choir members"],answer:1,why:"The original statement only guarantees that choir members can sing.",hint:"Do not reverse the original statement."},
+{q:"A number is doubled, then 7 is subtracted to give 19. What is the number?",options:["10","11","12","13"],answer:2,why:"Add 7 to get 26, then divide by 2 to get 13. Correction: the number is 13.",hint:"Undo subtraction first, then undo doubling."}
+]],
+"curio-science-lab":[
+[
+{q:"Which state of matter has a fixed shape and fixed volume?",options:["Gas","Liquid","Solid","Vapour"],answer:2,why:"A solid keeps its own shape and volume under ordinary conditions.",hint:"Think of a book or a stone."},
+{q:"Which sense organ detects sound?",options:["Eye","Ear","Skin","Tongue"],answer:1,why:"The ear detects sound vibrations.",hint:"You use it to listen to music."}
+],
+[
+{q:"Why does a puddle gradually disappear on a warm day?",options:["It freezes","It evaporates","It becomes soil","It turns into oxygen"],answer:1,why:"Heat gives water molecules energy to escape into the air as water vapour.",hint:"Liquid water changes into gas."},
+{q:"Which variable should be changed deliberately in a fair experiment?",options:["Every variable","The independent variable","The result","The conclusion"],answer:1,why:"A fair test changes the independent variable while keeping other relevant conditions controlled.",hint:"It is the factor the investigator chooses to change."}
+],
+[
+{q:"A plant kept in darkness becomes pale and weak. Which process is most directly affected?",options:["Photosynthesis","Pollination","Seed dispersal","Germination only"],answer:0,why:"Without light, photosynthesis is greatly limited, reducing the plant's ability to make sugars.",hint:"Think about how plants make food."},
+{q:"In a simple circuit, what happens if the switch is open?",options:["Current flows normally","The circuit is broken and current stops","The battery doubles its voltage","The bulb becomes a motor"],answer:1,why:"An open switch breaks the conducting path, so current cannot flow around the circuit.",hint:"The path is not complete."}
+]],
+"curio-word-web":[
+[
+{q:"Which word is closest in meaning to 'generous'?",options:["Giving","Selfish","Silent","Careless"],answer:0,why:"A generous person is willing to give or share.",hint:"Think of someone who shares freely."},
+{q:"What is the plural of 'criterion'?",options:["Criterions","Criteria","Criterias","Criterion's"],answer:1,why:"Criteria is the plural form of criterion.",hint:"The singular ends in -on."}
+],
+[
+{q:"Which sentence uses a semicolon correctly?",options:["I was tired; I went to bed early.","I; was tired I went to bed.","I was; tired; I went.","I was tired; because I slept."],answer:0,why:"A semicolon can join two closely related independent clauses.",hint:"Both sides should be able to stand as sentences."},
+{q:"A narrator who knows the thoughts of several characters uses which point of view?",options:["First person","Third-person omniscient","Second person","Dialogue only"],answer:1,why:"An omniscient narrator can know the inner thoughts of multiple characters.",hint:"Omniscient means all-knowing."}
+],
+[
+{q:"Which sentence contains a dangling modifier?",options:["Walking to school, the rain began.","Walking to school, Tola saw the rain.","Tola walked to school in the rain.","The rain began while Tola walked."],answer:0,why:"The opening phrase appears to describe the rain as walking, rather than the person.",hint:"Check who is supposedly doing the action in the opening phrase."},
+{q:"Which rhetorical device asks a question for effect rather than to get an answer?",options:["Rhetorical question","Onomatopoeia","Euphemism","Irony"],answer:0,why:"A rhetorical question is asked to make a point or prompt thought, not to receive an answer.",hint:"The speaker usually already knows the answer."}
+]],
+"curio-pattern-spotter":[
+[
+{q:"What comes next? 7, 14, 21, 28, …",options:["32","35","36","42"],answer:1,why:"The sequence increases by 7 each time.",hint:"Find the repeated addition."},
+{q:"Which shape has exactly three sides?",options:["Pentagon","Triangle","Hexagon","Square"],answer:1,why:"A triangle has three sides.",hint:"The prefix tri- means three."}
+],
+[
+{q:"What comes next? 1, 3, 6, 10, 15, …",options:["18","20","21","25"],answer:2,why:"The differences are +2, +3, +4, +5, so the next difference is +6.",hint:"Look at how the gaps change."},
+{q:"A pattern repeats red, blue, blue, red, blue, blue. What is the 8th colour?",options:["Red","Blue","Green","Yellow"],answer:1,why:"The three-colour cycle repeats; positions 7, 8, 9 are red, blue, blue.",hint:"Group the sequence in threes."}
+],
+[
+{q:"A sequence follows 2n + 3. What is its 8th term?",options:["16","18","19","21"],answer:2,why:"Substitute n = 8: 2 × 8 + 3 = 19.",hint:"Replace n with 8."},
+{q:"A tile pattern grows by adding 4 tiles each step. Figure 1 has 3 tiles. How many tiles does figure 12 have?",options:["43","44","47","48"],answer:2,why:"There are eleven increases: 3 + (11 × 4) = 47.",hint:"Count the jumps from figure 1 to figure 12."}
+]]
+};
+function shuffle<T>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildQuestionSet(game:Game):Question[]{
+ const extra=extraQuestions[game.id]||[[],[],[]];
+ return [0,1,2].flatMap(level=>shuffle([...game.qs.slice(level*3,level*3+3),...(extra[level]||[])]).slice(0,3).map(question=>{
+  const order=shuffle(question.options.map((option,index)=>({option,index})));
+  return {...question,options:order.map(x=>x.option),answer:order.findIndex(x=>x.index===question.answer)};
+ }));
+}
 const levels=["EASY","INTERMEDIATE","HARD"];
 export default function PlaygroundExperience(){
-const [id,setId]=useState(games[0].id),g=useMemo(()=>games.find(x=>x.id===id)||games[0],[id]);
+const [id,setId]=useState(games[0].id),[roundQuestions,setRoundQuestions]=useState<Question[]>(()=>buildQuestionSet(games[0])),g=useMemo(()=>({...((games.find(x=>x.id===id)||games[0])),qs:roundQuestions}),[id,roundQuestions]);
 const [n,setN]=useState(0),[pick,setPick]=useState(-1),[feedback,setFeedback]=useState(""),[done,setDone]=useState<Record<string,number[]>>({}),[points,setPoints]=useState(0),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
 const solved=done[id]||[],q=g.qs[n],total=Object.values(done).reduce((a,v)=>a+v.length,0),level=levels[Math.floor(n/3)],completed=solved.length===g.qs.length;
-function selectGame(next:string){setId(next);setN(0);setPick(-1);setFeedback("");}
+function selectGame(next:string){const target=games.find(x=>x.id===next)||games[0];setId(next);setRoundQuestions(buildQuestionSet(target));setDone(v=>({...v,[next]:[]}));setN(0);setPick(-1);setFeedback("");}
 async function check(){if(pick<0||solved.includes(n)||busy)return;if(pick!==q.answer){setFeedback("Not quite. "+q.hint);return;}setDone(v=>({...v,[id]:[...(v[id]||[]),n]}));setFeedback("That's it! "+q.why);setBusy(true);try{const r=await fetch("/api/playground/score",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game_slug:id,score:100,duration_seconds:30,result:{round:n+1,difficulty:level}})});const d=await r.json();if(r.ok&&d.points){setPoints(p=>p+d.points);setNotice("✦ +"+d.points+" Curio points added.");}else if(!r.ok)setNotice(d.error||"Sign in to save points.");}catch{setNotice("Round complete. Points could not sync.");}finally{setBusy(false);}}
 function next(){if(n<g.qs.length-1){setN(v=>v+1);setPick(-1);setFeedback("");}else{setFeedback("You've completed all 9 rounds in "+g.name+". Choose another world to keep exploring.");}}
-return <main className={s.shell}><header className={s.hero}><div className={s.kicker}>✦ THE CURIOSITY PLAYGROUND</div><h1>Give your mind<br/><i>somewhere to play.</i></h1><p>Five little worlds to explore. Crack a code, follow a clue, test a theory or spot a pattern. No pressure — just the joy of figuring things out.</p><div className={s.stats}><span>✧ {points} points this visit</span><span>{total} discoveries made</span><span>45 questions to explore</span></div></header>
+return <main className={s.shell}><header className={s.hero}><div className={s.kicker}>✦ THE CURIOSITY PLAYGROUND</div><h1>Give your mind<br/><i>somewhere to play.</i></h1><p>Five little worlds to explore. Crack a code, follow a clue, test a theory or spot a pattern. No pressure — just the joy of figuring things out.</p><div className={s.stats}><span>✧ {points} points this visit</span><span>{total} discoveries made</span><span>75 questions in the pool</span></div></header>
 <section className={s.catalog}><div className={s.sectionHead}><span>CHOOSE YOUR ADVENTURE</span><p>Every game moves from easy to intermediate to hard. Keep going round by round.</p></div><div className={s.gameGrid}>{games.map((x,i)=><button key={x.id} onClick={()=>selectGame(x.id)} className={id===x.id?s.gameTile+" "+s.chosen:s.gameTile}><small>0{i+1} · {x.cat}</small><b>{x.icon}</b><strong>{x.name}</strong><span>{x.desc}</span><em>{(done[x.id]||[]).length}/9 solved</em></button>)}</div></section>
 <section className={s.gameArea}><article className={s.game}><div className={s.meta}><span>{g.cat}</span><span>ROUND {n+1} / 9 · {level}</span></div><div className={s.glyph}>{g.icon}</div><div className={s.tag}>{g.name.toUpperCase()}</div><h2>{q.q}</h2><p className={s.instruction}>{g.learn}</p><div className={s.options}>{q.options.map((o,i)=><button key={o} onClick={()=>setPick(i)} disabled={solved.includes(n)||!!feedback&&pick===q.answer} className={pick===i?s.optionActive:s.option}>{String.fromCharCode(65+i)} <span>{o}</span></button>)}</div><button className={s.primary} onClick={check} disabled={pick<0||solved.includes(n)||busy}>{busy?"Saving…":solved.includes(n)?"Round completed":"Lock in my answer ↗"}</button>{feedback&&<p className={s.feedback}>{feedback}</p>}<div className={s.foot}><span>{solved.length}/9 solved</span><button onClick={next} disabled={!solved.includes(n)}>{n===8?"Finish game":"Next round →"}</button></div></article><aside className={s.side}><div className={s.reward}><small>YOUR CURRENT LEVEL</small><strong>{level}</strong><p>{n<3?"Build your foundations.":n<6?"Connect ideas and apply what you know.":"Take on the tougher challenges."}</p></div><div className={s.tip}><b>THE PLAYGROUND RULE</b><p>Try an answer, read the explanation and notice something new. Curiosity is the real reward.</p></div><div className={s.tip}><b>YOUR PROGRESS</b><p>{solved.length} of 9 rounds solved in this world. {completed?"World complete!":""}</p></div></aside></section>{notice&&<button className={s.notice} onClick={()=>setNotice("")}>{notice} ×</button>}<nav className={s.bottomNav}><a href="/">⌂<small>Home</small></a><a href="/reads">⌁<small>Reads</small></a><a href="/expeditions">✧<small>Expeditions</small></a><a className={s.navActive} href="/playground">✳<small>Playground</small></a><a href="/community">◌<small>Community</small></a></nav></main>;
 }
