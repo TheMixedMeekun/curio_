@@ -2,7 +2,8 @@
 import {useEffect,useMemo,useState} from "react";
 import s from "./discover.module.css";
 type Item={id:string;title:string;excerpt:string;category:string;source_name:string;source_url:string;canonical_url:string;published_at?:string;status:string;source_permission?:string};
-type Source={id:string;name:string;feed_url:string;source_url:string;category:string;permission_status:string;permission_notes?:string;auto_publish:boolean;active:boolean;last_checked?:string;last_error?:string};\ntype Trend={id:string;title:string;region:string;approx_traffic?:string;trend_started_at?:string;related_articles:{title:string;url:string;publisher:string}[];status:string;};
+type Source={id:string;name:string;feed_url:string;source_url:string;category:string;permission_status:string;permission_notes?:string;auto_publish:boolean;active:boolean;last_checked?:string;last_error?:string};
+type Trend={id:string;title:string;region:string;approx_traffic?:string;trend_started_at?:string;related_articles:{title:string;url:string;publisher:string}[];status:string;};
 export default function DiscoverAdminPanel({embedded=false}:{embedded?:boolean}){
  const [data,setData]=useState<{items:Item[];sources:Source[]}>({items:[],sources:[]});const [trends,setTrends]=useState<Trend[]>([]);const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);const [filter,setFilter]=useState("all");
  const [name,setName]=useState("");const [feed,setFeed]=useState("");const [site,setSite]=useState("");const [category,setCategory]=useState("Comedy & Internet Culture");
