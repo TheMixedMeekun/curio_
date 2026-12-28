@@ -12,7 +12,8 @@ export async function POST(req:Request){
  const authHeader=req.headers.get("authorization")||"";
  const cronAllowed=!!process.env.CRON_SECRET&&authHeader==="Bearer "+process.env.CRON_SECRET;
  if(!cronAllowed&&!await isAdmin())return NextResponse.json({error:"Administrator access required."},{status:403});
- const sources=await sql`select * from curio_discover_sources where active=true and permission_status='approved' order by created_at asc`;
+ // Every incoming item enters the private review queue. No source can auto-publish.
+ const sources=await sql`select * from curio_discover_sources where active=true order by created_at asc`;
  const summary:{source:string;fetched:number;added:number;duplicates:number;errors:string[]}[]=[];
  for(const source of sources){
   const result={source:source.name,fetched:0,added:0,duplicates:0,errors:[] as string[]};
@@ -32,8 +33,8 @@ export async function POST(req:Request){
     if(exists.length){result.duplicates++;continue;}
     const publishedAt=date?new Date(date):null;
     const safeDate=publishedAt&&!Number.isNaN(publishedAt.getTime())?publishedAt.toISOString():null;
-    const auto=source.auto_publish===true;
-    await sql`insert into curio_discover_items(source_id,external_id,canonical_url,fingerprint,title,excerpt,category,source_name,source_url,published_at,status) values(${source.id}::uuid,${guid||link},${link},${fingerprint},${title},${description.slice(0,280)},${source.category},${source.name},${source.source_url},${safeDate},${auto?"published":"review"}) on conflict(canonical_url) do nothing`;
+    // Excerpts are retained for private editorial review only. Public release is permission-gated.
+    await sql`insert into curio_discover_items(source_id,external_id,canonical_url,fingerprint,title,excerpt,category,source_name,source_url,published_at,status) values(${source.id}::uuid,${guid||link},${link},${fingerprint},${title},${description.slice(0,280)},${source.category},${source.name},${source.source_url},${safeDate},'review') on conflict(canonical_url) do nothing`;
     result.added++;
    }
    await sql`update curio_discover_sources set last_checked=now(),last_error=null,updated_at=now() where id=${source.id}::uuid`;
@@ -42,5 +43,4 @@ export async function POST(req:Request){
  }
  return NextResponse.json({ok:true,summary});
 }
-
 export async function GET(req:Request){return POST(req);}
