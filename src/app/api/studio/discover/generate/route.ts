@@ -15,7 +15,7 @@ async function admin() {
 }
 
 function htmlToText(html:string) {
-  return html.replace(/<script.*?<\/script>/gis," ").replace(/<style.*?<\/style>/gis," ").replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim().slice(0,MAX_SOURCE_CHARS);
+  return html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/\\s+/g, ' ').trim().slice(0, MAX_SOURCE_CHARS);
 }
 
 export async function POST(req:Request) {
