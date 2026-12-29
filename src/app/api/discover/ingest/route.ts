@@ -19,8 +19,8 @@ export async function POST(req:Request){
   const result={source:source.name,fetched:0,added:0,duplicates:0,errors:[] as string[]};
   try{
    const feedUrl=new URL(source.feed_url);
-   if(feedUrl.protocol!=="https:"||!["www.nasa.gov","nasa.gov","rss.punchng.com","www.bellanaija.com","bellanaija.com","www.theonion.com","theonion.com","xkcd.com","www.xkcd.com"].includes(feedUrl.hostname))throw new Error("Feed host is not on Curio's source allowlist.");
-   const response=await fetch(feedUrl.toString(),{headers:{"User-Agent":"CurioDiscover/1.0 (+https://curio.example; RSS reader)","Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(12000),cache:"no-store"});
+   if(feedUrl.protocol!=="https:"||!new Set(["www.nasa.gov","nasa.gov","rss.punchng.com","www.bellanaija.com","bellanaija.com","www.theonion.com","theonion.com","xkcd.com","www.xkcd.com","www.jpl.nasa.gov","jpl.nasa.gov","www.bristol.ac.uk","bristol.ac.uk","blogs.loc.gov"]).has(feedUrl.hostname))throw new Error("Feed host is not on Curio's source allowlist.");
+   const response=await fetch(feedUrl.toString(),{headers:{"User-Agent":"CurioDiscover/1.0 (+https://curio.example; RSS reader)","Accept":"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(12000),cache:"no-store",redirect:"error"});
    if(!response.ok)throw new Error("Feed returned HTTP "+response.status);
    const xml=await response.text();
    const items=[...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(m=>m[1]).slice(0,30);
