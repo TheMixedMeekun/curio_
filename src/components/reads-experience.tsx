@@ -155,7 +155,7 @@ const stories:Story[] = [
 
 ];
 
-const shelves = ["All","Fresh Finds","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","Drama & Human Stories","History & True Stories","Psychology & The Mind","Science & Discovery"];
+const shelves = ["Fresh Finds","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","History & True Stories","Psychology & The Mind","Science & Discovery"];
 export default function ReadsExperience(){
  const [selected,setSelected]=useState<string|null>(null);
  const [selectedDiscovery,setSelectedDiscovery]=useState<DiscoveryItem|null>(null);
