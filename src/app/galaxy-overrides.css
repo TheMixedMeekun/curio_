@@ -131,7 +131,7 @@ body:has(.curio-welcome-screen) .curio-bottom-nav{display:none}
 .reads-experience{padding:8px 18px 100px!important}
 .reads-experience>.curio-screen-heading{margin:0 0 8px!important;padding:0!important}
 .reads-experience .reads-hero{padding:0!important;margin:0 0 10px!important;min-height:0!important}
-.reads-experience .reads-hero .reads-search{display:flex!important;max-width:none!important;width:100%;margin:0!important;padding:0 14px!important;min-height:46px;border-radius:14px!important}
+.reads-experience .reads-search{display:flex!important;max-width:none!important;width:100%;margin:0!important;padding:0 14px!important;min-height:46px;border-radius:14px!important}
 .reads-experience .reads-search input{padding:12px 0!important}
 .reads-experience .reads-spotlight{margin:0!important}
 .reads-category-results{padding-top:2px}
