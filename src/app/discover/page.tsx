@@ -1,2 +1,2 @@
-import {redirect} from "next/navigation";
-export default function Page(){redirect("/reads");}
+import DiscoverExperience from "@/components/discover-experience";
+export default function Page(){return <DiscoverExperience/>}
