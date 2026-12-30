@@ -70,3 +70,6 @@ body:has(.curio-auth-page),body:has(.curio-compose-page){padding-bottom:0}
 .curio-welcome-stars{position:absolute;top:8%;left:0;right:0;color:#F07AC0;font-size:19px;letter-spacing:12px;opacity:.9}
 .curio-welcome-loading{min-height:100svh;background:#0E0B24}
 @media(max-width:520px){.curio-welcome-screen{justify-content:flex-start;padding-top:30px}.curio-welcome-illustration{height:270px}.curio-welcome-screen h1{font-size:31px}}
+
+body:has(.curio-welcome-screen){padding-bottom:0}
+body:has(.curio-welcome-screen) .curio-bottom-nav{display:none}
