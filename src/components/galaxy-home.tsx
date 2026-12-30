@@ -2,12 +2,14 @@
 import {useEffect,useState} from "react";
 type Story={slug:string;title:string;category:string;excerpt?:string;author_name?:string;reading_minutes?:number;featured?:boolean};
 export default function GalaxyHome(){
- const [initial,setInitial]=useState("M");
+ const [initial,setInitial]=useState("M");const [authenticated,setAuthenticated]=useState<boolean|null>(null);
  const [stories,setStories]=useState<Story[]>([]);
- useEffect(()=>{let live=true;fetch("/api/profile",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(live&&d){const name=String(d.user?.name||d.profile?.username||"Meekun").trim();setInitial(name.charAt(0).toUpperCase()||"M")}}).catch(()=>{});fetch("/api/stories",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(live)setStories(d.stories||[])}).catch(()=>{});return()=>{live=false}},[]);
+ useEffect(()=>{let live=true;fetch("/api/profile",{cache:"no-store"}).then(r=>{if(!r.ok){if(live)setAuthenticated(false);return null;}return r.json()}).then(d=>{if(live&&d){const name=String(d.user?.name||d.profile?.username||"Meekun").trim();setInitial(name.charAt(0).toUpperCase()||"M");setAuthenticated(true)}}).catch(()=>{if(live)setAuthenticated(false)});fetch("/api/stories",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(live)setStories(d.stories||[])}).catch(()=>{});return()=>{live=false}},[]);
  const featured=stories.find(x=>x.featured)||stories[0];
  const picks=stories.filter(x=>x.slug!==featured?.slug).slice(0,3);
  const categories=["Fresh Finds","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","History & True Stories","Psychology & The Mind","Science & Discovery"];
+ if(authenticated===null)return <main className="curio-welcome-loading" aria-label="Loading Curio"/>;
+ if(!authenticated)return <main className="curio-welcome-screen"><div className="curio-welcome-stars" aria-hidden="true">✦　·　✧　　✦</div><img src="/curio-logo.svg" alt="Curio — Read. Wonder. Discover."/><div className="curio-welcome-illustration" aria-hidden="true"><span className="welcome-lamp">◒</span><span className="welcome-planet">🪐</span><span className="welcome-moon">☾</span><span className="welcome-open-book">▱</span><span className="welcome-books">▤</span><span className="welcome-telescope">⌕</span></div><h1>Welcome to Curio</h1><p>A universe for curious readers</p><a className="curio-welcome-signup" href="/auth/sign-up">Sign up free</a><a className="curio-welcome-login" href="/auth/sign-in">Log in</a><small>By signing up, you agree to Curio’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a>.</small></main>;
  return <main className="curio-home">
   <header className="curio-home-header"><a href="/" className="curio-logo-lockup"><img src="/curio-logo.svg" alt="Curio — Read. Wonder. Discover."/></a><div className="curio-home-actions"><a href="/reads" aria-label="Search reads" className="curio-search-button">⌕</a><a href="/profile" className="curio-avatar" aria-label="Your profile">{initial}</a></div></header>
   <div className="curio-home-content">
