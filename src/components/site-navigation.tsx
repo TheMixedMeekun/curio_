@@ -1,11 +1,5 @@
 "use client";
 import {usePathname} from "next/navigation";
-const items=[
- {href:"/",label:"Home",icon:"⌂",key:"home"},
- {href:"/reads",label:"Reads",icon:"▤",key:"reads"},
- {href:"/discover",label:"Discover",icon:"◎",key:"discover"},
- {href:"/community",label:"Community",icon:"♧",key:"community"}
-];
 export default function SiteNavigation(){
  const path=usePathname();
  if(path.startsWith("/auth")||path.startsWith("/studio")||path==="/create")return null;
