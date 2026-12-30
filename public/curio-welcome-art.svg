@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" role="img" aria-labelledby="t">
+<title id="t">Curio galaxy illustration: books, planet, moon, window and telescope</title>
+<defs>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8D59F3"/><stop offset="1" stop-color="#5427D8"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#B85CEB"/><stop offset="1" stop-color="#F07AC0"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(265 35)"><circle r="34" fill="url(#violet)"/><ellipse rx="73" ry="16" stroke="#FFC857" stroke-width="7" transform="rotate(-13)"/><path d="M-29-3h58" stroke="#F07AC0" stroke-width="4"/></g>
+ <g transform="translate(505 78)"><path d="M14-48A57 57 0 1 0 37 43 48 48 0 0 1 14-48Z" fill="#FFC857" stroke="#FFC857" stroke-width="2"/><path d="M-8 41q18-25 42-3q20-8 28 12H-3Z" fill="#B9A8FF" stroke="#B9A8FF" stroke-width="5"/></g>
+ <g transform="translate(72 92)"><path d="M-26-29h48l23 34h-96Z" fill="#F07AC0" stroke="#F07AC0" stroke-width="4"/><path d="M-3 6l-30 73 71 18 35-61-27-30" fill="#4A3A4B" stroke="#B9A8FF" stroke-width="8"/><path d="M-32 84l76 14" stroke="#6D4AE8" stroke-width="15"/><path d="M54 98l18 8 12-12" stroke="#FFC857" stroke-width="4"/></g>
+ <g transform="translate(300 218)"><path d="M-110 12Q-57-18 0 12Q57-18 110 12L90 80Q40 53 0 76Q-40 53-90 80Z" fill="url(#violet)" stroke="#6D4AE8" stroke-width="5"/><path d="M-103 7Q-52-19-3 9V68Q-50 40-103 62Z" fill="#F4F1FF" stroke="#B9A8FF" stroke-width="4"/><path d="M3 9Q52-19 103 7V62Q50 40 3 68Z" fill="#DCD3FF" stroke="#B9A8FF" stroke-width="4"/><path d="M-80 16l54 14M-80 33l46 13M26 30l54-14M34 46l46-13" stroke="#6D4AE8" stroke-width="4"/><path d="M-116 87L0 119 116 87" fill="#251B4F" stroke="#251B4F" stroke-width="5"/></g>
+ <g transform="translate(80 348)"><path d="M-48-39h92l18 18h-128Z" fill="#FFC857" stroke="#FFC857" stroke-width="5"/><path d="M-64-21h128v22H-64Z" fill="#F4F1FF" stroke="#F4F1FF" stroke-width="4"/><path d="M-64 1h128v22H-64Z" fill="#F4F1FF" stroke="#F4F1FF" stroke-width="4"/><path d="M-64 23h128v18H-64Z" fill="#F07AC0" stroke="#F07AC0" stroke-width="4"/><path d="M-64-21h128M-64 1h128" stroke="#2E2466" stroke-width="3"/></g>
+ <g transform="translate(300 350)"><path d="M-46 34V-29a46 46 0 0 1 92 0v63Z" fill="#2E2466" stroke="#B9A8FF" stroke-width="9"/><path d="M0-73v105M-43-10H43" stroke="#B9A8FF" stroke-width="7"/><path d="M-54 39h108" stroke="#6D4AE8" stroke-width="9"/><path d="M-20-48l8 8-8 8-8-8Z M22-1l8 8-8 8-8-8Z" fill="#FFC857" stroke="none"/></g>
+ <g transform="translate(505 348)"><path d="M-51-36l83-43 17 28-84 43Z" fill="url(#violet)" stroke="#B9A8FF" stroke-width="6"/><path d="M32-79l20-10 20 30-22 11Z" fill="#FFC857" stroke="#FFC857" stroke-width="5"/><path d="M-42-7L-87 64M-42-7L-7 66M-42-7L-45 70" stroke="#B9A8FF" stroke-width="8"/><path d="M-51-36l-13 7 12 18 13-8Z" fill="#F07AC0" stroke="#F07AC0" stroke-width="4"/></g>
+ <g fill="#FFC857" stroke="none"><path d="M174 150l7 14 15 5-15 6-7 14-6-14-15-6 15-5Z"/><path d="M395 190l5 10 11 4-11 4-5 10-5-10-11-4 11-4Z"/><path d="M190 287l4 8 9 3-9 4-4 8-4-8-9-4 9-3Z"/></g>
+ <g fill="#F07AC0" stroke="none"><path d="M420 120l5 10 11 4-11 4-5 10-5-10-11-4 11-4Z"/><circle cx="144" cy="248" r="4"/><circle cx="465" cy="245" r="5"/></g>
+ <g fill="#F4F1FF" stroke="none"><circle cx="43" cy="218" r="4"/><circle cx="552" cy="215" r="4"/><path d="M390 303l5 10 11 4-11 4-5 10-5-10-11-4 11-4Z"/></g>
+</g></svg>
