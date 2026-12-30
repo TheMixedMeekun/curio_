@@ -8,7 +8,7 @@ export default function AuthForm({initialMode}:Props){
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const result=mode==="signin"?await authClient.signIn.email({email,password,rememberMe:true}):await authClient.signUp.email({name,email,password});if(result.error){setError(result.error.message||"We couldn't complete that request.");return;}router.push("/");router.refresh();}catch(err){setError(err instanceof Error?err.message:"Something went wrong. Please try again.");}finally{setBusy(false);}}
  return <main className={"curio-auth-page mode-"+mode}>
   <div className="curio-auth-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>·</i></div>
-  <a href="/" className="curio-auth-brand"><span className="curio-logo-symbol">C<span>✦</span></span><strong>curio</strong></a>
+  <a href="/" className="curio-auth-brand"><img src="/curio-logo.svg" alt="Curio — Read. Wonder. Discover."/></a>
   <section className="curio-auth-content">
    <div className="curio-auth-moon" aria-hidden="true">☾</div>
    <h1>{mode==="signin"?"Welcome back":"Create your account"}</h1>
