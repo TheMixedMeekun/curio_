@@ -1,9 +1,20 @@
 "use client";
-import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
+const items=[
+ {href:"/",label:"Home",icon:"⌂",key:"home"},
+ {href:"/reads",label:"Reads",icon:"▤",key:"reads"},
+ {href:"/discover",label:"Discover",icon:"◎",key:"discover"},
+ {href:"/community",label:"Community",icon:"♧",key:"community"}
+];
 export default function SiteNavigation(){
- const path=usePathname();const [isAdmin,setIsAdmin]=useState(false);
- useEffect(()=>{let live=true;fetch("/api/studio",{cache:"no-store"}).then(r=>{if(live)setIsAdmin(r.ok)}).catch(()=>{if(live)setIsAdmin(false)});return()=>{live=false}},[]);
- if(path==="/"||path==="/auth"||path.startsWith("/auth"))return null;
- return <header className="curio-global-nav"><a className="curio-brand" href="/">✦ CURIO</a><details className="curio-mobile-menu"><summary>☰ <span>Menu</span></summary><nav><a href="/">Home</a><a href="/reads">Reads</a><a href="/expeditions">Expeditions</a><a href="/playground">Playground</a><a href="/community">Community</a><a href="/profile">My Profile</a>{isAdmin&&<a href="/studio">Curio Studio</a>}</nav></details><a className="curio-signin" href="/profile">My Profile ↗</a></header>
+ const path=usePathname();
+ if(path.startsWith("/auth")||path.startsWith("/studio")||path==="/create")return null;
+ const active=path==="/"?"home":path.startsWith("/reads")?"reads":path.startsWith("/community")?"community":"discover";
+ return <nav className="curio-bottom-nav" aria-label="Main navigation">
+  <a href="/" className={active==="home"?"is-active":""}><span>⌂</span><small>Home</small></a>
+  <a href="/reads" className={active==="reads"?"is-active":""}><span>▤</span><small>Reads</small></a>
+  <a href="/create" className="curio-create-nav" aria-label="Create a post"><span>＋</span></a>
+  <a href="/discover" className={active==="discover"?"is-active":""}><span>◎</span><small>Discover</small></a>
+  <a href="/community" className={active==="community"?"is-active":""}><span>♧</span><small>Community</small></a>
+ </nav>;
 }
