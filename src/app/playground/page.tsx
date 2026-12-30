@@ -1,2 +1,2 @@
-import PlaygroundExperience from "@/components/playground-experience";
-export default function Page(){return <PlaygroundExperience/>}
+import {redirect} from "next/navigation";
+export default function Page(){redirect("/")}
