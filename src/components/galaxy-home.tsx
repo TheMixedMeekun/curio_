@@ -1,19 +1,21 @@
 "use client";
 import {useEffect,useState} from "react";
-const spaces=[
- {combined:true,symbol:"✦",title:"Reads",copy:"Stories, discoveries and ideas worth exploring."},
- {href:"/expeditions",symbol:"⌁",title:"Expeditions",copy:"Questions worth following."},
- {href:"/playground",symbol:"◉",title:"Playground",copy:"Little games for curious minds."},
- {href:"/community",symbol:"✳",title:"Community",copy:"Meet people who wonder, too."}
-];
+type Story={slug:string;title:string;category:string;excerpt?:string;author_name?:string;reading_minutes?:number;featured?:boolean};
 export default function GalaxyHome(){
- const [isAdmin,setIsAdmin]=useState(false);
- const [initial,setInitial]=useState("A");
- useEffect(()=>{let live=true;fetch("/api/profile",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(live&&d){const name=String(d.user?.name||d.profile?.username||"Ayomikun").trim();setInitial(name.charAt(0).toUpperCase()||"A");}}).catch(()=>{});return()=>{live=false}},[]);
- useEffect(()=>{let live=true;fetch("/api/studio",{cache:"no-store"}).then(r=>{if(live)setIsAdmin(r.ok)}).catch(()=>{if(live)setIsAdmin(false)});return()=>{live=false}},[]);
- return <main className="welcome-home"><div className="welcome-stars" aria-hidden="true"/><header className="welcome-nav"><a className="welcome-brand" href="/">✳ curio<span>.</span></a><span className="welcome-tagline">STAY CURIOUS. KEEP DISCOVERING.</span><div className="welcome-nav-actions">{isAdmin&&<a className="welcome-account" href="/studio">Story Studio ↗</a>}<a className="welcome-profile" href="/profile" aria-label="Open your Curio profile" title="My profile">{initial}</a></div></header>
- <section className="welcome-main"><div className="welcome-orbit" aria-hidden="true"><span>✦</span></div><div className="welcome-kicker">A LITTLE UNIVERSE OF ITS OWN</div><h1>Welcome to <em>Curio.</em></h1><p className="welcome-intro">A place to read, explore, play and share ideas.<br/>Follow whatever makes you curious.</p>
- <div className="welcome-spaces">{spaces.map(s=><a href={s.combined?"/reads":s.href} className="welcome-space" key={s.combined?"discover-reads":s.href}><span className="welcome-space-symbol">{s.symbol}</span><span className="welcome-space-name">{s.title}</span><span className="welcome-space-copy">{s.copy}</span><span className="welcome-space-arrow">↗</span></a>)}</div>
- <p className="welcome-signup">New around here? <a href="/auth/sign-in?mode=signup">Create your free account</a></p>
- </section><footer className="welcome-footer"><span>curio.</span> Made for minds that keep wondering ✦</footer></main>
+ const [initial,setInitial]=useState("M");
+ const [stories,setStories]=useState<Story[]>([]);
+ useEffect(()=>{let live=true;fetch("/api/profile",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(live&&d){const name=String(d.user?.name||d.profile?.username||"Meekun").trim();setInitial(name.charAt(0).toUpperCase()||"M")}}).catch(()=>{});fetch("/api/stories",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(live)setStories(d.stories||[])}).catch(()=>{});return()=>{live=false}},[]);
+ const featured=stories.find(x=>x.featured)||stories[0];
+ const picks=stories.filter(x=>x.slug!==featured?.slug).slice(0,3);
+ const categories=["Fresh Finds","Fiction & Imagination","Creative Shelf","Curiosity Cabinet","Human Stories","Rabbit Hole","Comedy & Humour","History & True Stories","Psychology & The Mind","Science & Discovery"];
+ return <main className="curio-home">
+  <header className="curio-home-header"><a href="/" className="curio-logo-lockup"><span className="curio-logo-symbol">C<span>✦</span></span><strong>curio</strong></a><div className="curio-home-actions"><a href="/reads" aria-label="Search reads" className="curio-search-button">⌕</a><a href="/profile" className="curio-avatar" aria-label="Your profile">{initial}</a></div></header>
+  <div className="curio-home-content">
+   <section className="curio-trending-feature"><div className="curio-trending-pill">↗ &nbsp; Trending now</div><div className="curio-feature-planet" aria-hidden="true">🪐</div><h1>{featured?.title||"The Day the Internet Went Quiet"}</h1><div className="curio-feature-foot"><span className="curio-reader-stack"><i>F</i><i>A</i><i>M</i></span><span>Curio Reads</span><a href="/reads">Read now</a></div></section>
+   <section className="curio-home-section"><div className="curio-section-heading"><h2>Continue reading</h2></div><a className="curio-continue-card" href="/expeditions"><span className="curio-book-tile">▤</span><span><strong>The Box That Wasn’t There</strong><small>Expedition · Follow the clues and solve the mystery</small></span><span className="curio-continue-arrow">↗</span></a></section>
+   <section className="curio-home-section"><div className="curio-section-heading"><h2>Reads for today</h2><a href="/reads">See all</a></div><div className="curio-today-grid">{(picks.length?picks:[{slug:"",title:"Why We Forget Dreams",category:"Science"},{slug:"",title:"The Last Lighthouse",category:"Fiction"},{slug:"",title:"Maps That Lied",category:"History"}] as Story[]).map((s,i)=><a href="/reads" className={"curio-today-card tone-"+i} key={s.slug||s.title}><span className="curio-today-art">{["🪐","☾","✦"][i]}</span><strong>{s.title}</strong><small>{s.category}</small></a>)}</div></section>
+   <section className="curio-home-tiles"><a href="/discover"><span>◎</span><strong>Discover</strong><small>Expeditions and mysteries</small></a><a href="/community"><span>♧</span><strong>Community</strong><small>Thoughts from curious people</small></a></section>
+   <section className="curio-home-section curio-category-preview"><div className="curio-section-heading"><h2>Find your next rabbit hole</h2><a href="/reads">Explore</a></div><div>{categories.slice(0,4).map((x,i)=><a key={x} href="/reads" className={"curio-category-chip chip-"+i}>{x} <span>↗</span></a>)}</div></section>
+  </div>
+ </main>;
 }
