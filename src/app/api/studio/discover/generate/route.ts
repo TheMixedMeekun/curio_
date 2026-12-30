@@ -15,13 +15,13 @@ async function admin() {
 }
 
 function htmlToText(html:string) {
-  return html.replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+  return html.replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
-    .replace(/\\s+/g, " ").trim().slice(0, MAX_SOURCE_CHARS);
+    .replace(/\s+/g, " ").trim().slice(0, MAX_SOURCE_CHARS);
 }
 
 export async function POST(req:Request) {
@@ -99,7 +99,7 @@ ${sourceText}`;
     }
     const result:any = await aiResponse.json();
     const raw = result?.choices?.[0]?.message?.content || "";
-    const cleaned = String(raw).trim().replace(/^\`\`\`(?:json)?\\s*/i,"").replace(/\\s*\`\`\`$/,"");
+    const cleaned = String(raw).trim().replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,"");
     const draft = JSON.parse(cleaned);
     if (draft.insufficient_material) return NextResponse.json({error:draft.reason || "There is not enough reliable source material for a full story."},{status:422});
     if (!draft.title || !draft.body || String(draft.body).trim().length < 300) return NextResponse.json({error:"The model returned an incomplete story. Try again later."},{status:502});
