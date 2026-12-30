@@ -52,3 +52,21 @@ body:has(.curio-auth-page),body:has(.curio-compose-page){padding-bottom:0}
 
 .curio-logo-lockup img{display:block;width:154px;height:44px;object-fit:contain;object-position:left center}
 .curio-auth-brand img{display:block;width:min(245px,72vw);height:78px;object-fit:contain}
+
+/* Welcome and auth refinements */
+.curio-welcome-screen{min-height:100svh;max-width:520px;margin:auto;padding:30px 28px 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#0E0B24;color:#F4F1FF;text-align:center}
+.curio-welcome-screen>img{width:min(245px,68vw);height:76px;object-fit:contain;z-index:1}
+.curio-welcome-screen h1{font:700 34px Georgia,serif;margin:22px 0 5px}
+.curio-welcome-screen>p{font-size:14px;color:#B9B2D2;margin:0 0 25px}
+.curio-welcome-illustration{height:280px;width:100%;max-width:390px;position:relative;margin:8px auto 8px;color:#FFC857}
+.curio-welcome-illustration span{position:absolute;display:grid;place-items:center}
+.welcome-lamp{left:5%;top:10%;font-size:78px;color:#F07AC0;transform:rotate(-20deg)}
+.welcome-planet{left:42%;top:0;font-size:57px}.welcome-moon{right:6%;top:16%;font-size:76px}
+.welcome-open-book{left:32%;top:44%;font-size:115px;color:#6D4AE8;transform:scaleX(1.5)}
+.welcome-books{left:5%;bottom:4%;font-size:63px;color:#FFC857}.welcome-telescope{right:7%;bottom:4%;font-size:65px;color:#b9a8ff}
+.curio-welcome-signup,.curio-welcome-login{display:grid;place-items:center;width:100%;height:56px;border-radius:15px;text-decoration:none;font-weight:700;margin-top:12px}
+.curio-welcome-signup{background:#6D4AE8;color:white}.curio-welcome-login{border:1px solid #6d5aa2;color:#F4F1FF}
+.curio-welcome-screen>small{margin-top:22px;color:#aaa2c1;font-size:10px;line-height:1.7}.curio-welcome-screen>small a{color:#FFC857}
+.curio-welcome-stars{position:absolute;top:8%;left:0;right:0;color:#F07AC0;font-size:19px;letter-spacing:12px;opacity:.9}
+.curio-welcome-loading{min-height:100svh;background:#0E0B24}
+@media(max-width:520px){.curio-welcome-screen{justify-content:flex-start;padding-top:30px}.curio-welcome-illustration{height:270px}.curio-welcome-screen h1{font-size:31px}}
