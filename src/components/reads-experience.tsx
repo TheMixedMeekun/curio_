@@ -161,6 +161,7 @@ export default function ReadsExperience(){
  const [selectedDiscovery,setSelectedDiscovery]=useState<DiscoveryItem|null>(null);
  const [discoveries,setDiscoveries]=useState<DiscoveryItem[]>([]);
  const [shelf,setShelf]=useState("All");
+ const [categoryOpen,setCategoryOpen]=useState(false);
  const [search,setSearch]=useState("");
  const [saved,setSaved]=useState<string[]>([]);
  const [font,setFont]=useState(18);
@@ -203,11 +204,18 @@ export default function ReadsExperience(){
  <div className="end-note"><span>✦ YOU MADE IT TO THE END</span><h3>Curiosity doesn't stop at the last paragraph.</h3><p>What question did this leave you with? What would you add, challenge or explore next?</p></div>
  <section className="long-discussion"><h3>Leave a thought</h3><p>Join the conversation. Be curious and kind.</p><textarea value={comment} onChange={e=>setComment(e.target.value)} placeholder="What stayed with you? What did you disagree with?"/><button className="primary-btn" onClick={postComment}>Post your thought ↗</button>{comments.map((c:any)=><div className="long-comment" key={c.id}><strong>{c.username||"Curious mind"}</strong><p>{c.body}</p><small>{c.created_at?new Date(c.created_at).toLocaleDateString():""}</small></div>)}</section>
  </article>:<>
- <header className="curio-screen-heading"><h1>Reads</h1><a href="/profile" className="curio-avatar">M</a></header><div className="reads-hero"><div className="eyebrow">THE CURIO READING ROOM</div><h1>Discover. Read. <em>Wonder.</em></h1><p>Original stories, curious finds, culture, comedy and ideas worth following — all in one place.</p><div className="reads-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search stories, ideas and rabbit holes…"/><span>⌕</span></div></div>
+ <header className="curio-screen-heading"><h1>Reads</h1><a href="/profile" className="curio-avatar">M</a></header><div className="reads-hero"><div className="eyebrow">THE CURIO READING ROOM</div><h1>Discover. Read. <em>Wonder.</em></h1><p>Original stories, curious finds, culture, comedy and ideas worth following — all in one place.</p><label className="reads-search" id="read-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search stories, ideas and rabbit holes…" aria-label="Search Reads"/><span aria-hidden="true">⌕</span></label></div>
  <div className="reads-spotlight"><div><span className="eyebrow">TRENDING NOW</span><h2>The Day the Internet Went Quiet</h2><p>A curious little speculative story about technology, attention and the people standing right beside us.</p><button onClick={()=>openStory("the-day-the-internet-went-quiet")}>Enter the story ↗</button></div><div className="spotlight-orbit">✧</div></div>
- <h2 className="curio-category-title">Pick a category</h2><div className="reads-shelves">{shelves.map(s=><button key={s} className={shelf===s?"shelf-active":""} onClick={()=>setShelf(s)}>{s}</button>)}</div>
- <div className="reads-count">{filtered.length+visibleDiscoveries.length} reads to explore <span>Curio originals and editorially prepared Reads</span></div>
+ {categoryOpen?<section className="reads-category-results">
+ <button className="reads-back reads-category-back" onClick={()=>{setCategoryOpen(false);setShelf("All");setSearch("");}}>← All categories</button>
+ <h2 className="curio-category-title">{shelf}</h2>
+ <div className="reads-search category-search"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={"Search "+shelf.toLowerCase()+"…"} aria-label={"Search "+shelf}/><span aria-hidden="true">⌕</span></div>
+ <div className="reads-count">{filtered.length+visibleDiscoveries.length} reads in this category</div>
  <div className="rich-reads-grid">{visibleDiscoveries.map((d,i)=><article className="rich-read-card discovery-read-card" key={"discovery-"+d.id}><div className="rich-cover discovery-cover"><span>✦</span><small>CURIO FRESH FIND / {String(i+1).padStart(2,"0")}</small></div><div className="rich-card-copy"><span className="eyebrow">FRESH FIND · {d.category}</span><h3>{d.title}</h3><p>{d.excerpt}</p><div><small>{d.source_name} · {d.published_at?new Date(d.published_at).toLocaleDateString():"Recently added"}</small><button onClick={()=>openDiscovery(d)}>Read on Curio ↗</button></div></div></article>)}{shelf!=="Fresh Finds"&&filtered.map((s,i)=><article className="rich-read-card" key={s.slug}><div className={"rich-cover "+s.tone}><span>{["✧","⌁","☼","◌","✳"][i%5]}</span><small>CURIO / {String(i+1).padStart(2,"0")}</small></div><div className="rich-card-copy"><span className="eyebrow">{s.category}</span><h3>{s.title}</h3><p>{s.excerpt}</p><div><small>{s.genre} · {s.minutes} min</small><button onClick={()=>openStory(s.slug)}>Read now ↗</button><button className="save-read" onClick={()=>toggleSave(s.slug)}>{saved.includes(s.slug)?"★":"☆"}</button></div></div></article>)}</div>
+ {filtered.length===0&&visibleDiscoveries.length===0&&<p className="reads-empty-category">No Reads in this category yet. Try another category.</p>}
+ </section>:<>
+ <h2 className="curio-category-title">Pick a category</h2><div className="reads-shelves">{shelves.map(s=><button key={s} onClick={()=>{setShelf(s);setCategoryOpen(true);setSearch("");window.scrollTo({top:0,behavior:"smooth"});}}>{s}</button>)}</div>
+ </>}
  <div className="reads-bottom-note"><span>✦</span><h2>One more page?</h2><p>Good stories make room for questions. Good questions lead somewhere unexpected.</p></div>
  </>}
  </section>;
