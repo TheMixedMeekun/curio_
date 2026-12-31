@@ -1,1 +1,29 @@
 .page{min-height:100vh;padding:48px max(18px,calc((100% - 900px)/2)) 80px;background:radial-gradient(ellipse at 70% 0%,#37304e,#151a31 54%,#0b1020);color:#f4eff8}.hero{padding:36px 0 24px;text-align:center}.hero small{letter-spacing:2px;color:#bca9d0;font-size:10px}.hero h1{font:600 clamp(36px,6vw,58px)/1.08 Georgia,serif;margin:12px 0}.hero h1 em{color:#d4c0e9;font-style:italic}.hero p{max-width:520px;margin:10px auto 18px;color:#c5bdcf;line-height:1.7;font-size:13px}.avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:linear-gradient(135deg,#bca5d5,#e5d4ae);color:#241d35;font:34px Georgia}.hero button,.edit button{border:0;border-radius:5px;padding:10px 16px;background:#c9b4e0;color:#211b32;font-weight:700;cursor:pointer}.hero>a{display:inline-block;color:#e1ccef}.edit{max-width:430px;margin:20px auto;padding:18px;text-align:left;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0a}.edit label{display:grid;gap:6px;margin-bottom:12px;color:#cfc3dc;font-size:12px}.edit input,.edit textarea{background:#10162a;border:1px solid #ffffff30;border-radius:5px;color:white;padding:10px;font:inherit}.edit textarea{min-height:75px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.stats div{display:grid;gap:6px;text-align:center;padding:17px 8px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff0a}.stats strong{font:30px Georgia;color:#e7d6b5}.stats span{font-size:11px;color:#c3b7d1}.tabs{display:flex;gap:6px;justify-content:center;border-bottom:1px solid #ffffff25;margin:22px 0 16px;flex-wrap:wrap}.tabs button{background:transparent;border:0;color:#c8bdd4;padding:12px 16px;cursor:pointer}.tabs .active{color:#f4e9ff;border-bottom:2px solid #c9b4e0}.content{display:grid;gap:10px}.card,.person{padding:18px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff0a}.card small{display:block;color:#bba8d1;font-size:10px;text-transform:uppercase;letter-spacing:1px}.card p{color:#eee7f4;line-height:1.7}.card strong{display:block;margin-top:8px}.card a{color:#d7c3ef;font-size:12px}.person{display:flex;align-items:center;gap:12px}.person span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#4b3c62;color:#f6eefe}.person strong{font-size:13px}.empty{text-align:center;padding:40px 15px;color:#c4bbd0;line-height:1.7}@media(max-width:600px){.page{padding:30px 15px 60px}.stats{grid-template-columns:repeat(2,1fr)}.tabs{justify-content:space-around}.tabs button{padding:10px 9px;font-size:12px}}
+
+/* Profile identity aligned with Curio's purple galaxy and gold accents */
+.page{min-height:100svh;padding:20px max(16px,calc((100% - 900px)/2)) 100px;background:radial-gradient(ellipse at 50% 0%,#292052 0%,#15102f 42%,#0e0b24 100%);color:#f4f1ff}
+.hero{padding:8px 0 22px;text-align:center}
+.profileBrand{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 24px;padding:5px 0}
+.profileBrand img{display:block;width:112px;height:auto;max-height:38px;object-fit:contain}
+.hero small{letter-spacing:2px;color:#b9a4ed;font-size:9px}
+.avatar{width:72px;height:72px;margin:0 auto 15px;background:linear-gradient(135deg,#ffc857,#e7a4d6);color:#24163e;border:3px solid #f4efff;font:32px Georgia}
+.hero h1{font:700 clamp(34px,6vw,52px)/1.08 Georgia,serif;margin:10px 0;color:#f8f4ff}
+.hero h1 em{color:#c9a9ff}
+.hero p{max-width:520px;margin:10px auto 18px;color:#bcb4d1;line-height:1.7;font-size:13px}
+.hero button,.edit button{border:1px solid #8b6af0;border-radius:12px;padding:11px 19px;background:linear-gradient(110deg,#704be9,#5e3bd5);color:#fff;font-weight:700;cursor:pointer}
+.edit{border-color:#ffffff20;background:#1b163b}
+.edit input,.edit textarea{background:#100d27;border-color:#ffffff25;color:#fff;border-radius:9px}
+.stats{gap:10px;margin:18px 0}
+.stats div{border:1px solid #ffffff20;border-radius:15px;background:linear-gradient(145deg,#211b46,#171332);padding:17px 8px}
+.stats strong{color:#ffc857}
+.stats span{color:#bdb4d2}
+.tabs{border-bottom-color:#ffffff20}
+.tabs button{color:#bdb4d2}
+.tabs .active{color:#ffc857;border-bottom-color:#ffc857}
+.card,.person{border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#211b46,#171332)}
+.card small{color:#c5a8ff}
+.card p{color:#f0eafb}
+.card a{color:#ffc857}
+.person span{background:#3c2b78;color:#f7efff}
+.empty{color:#bdb4d2}
+@media(max-width:600px){.page{padding:14px 15px 100px}.profileBrand{margin-bottom:18px}.profileBrand img{width:100px;max-height:34px}.hero{padding-top:4px}.stats{grid-template-columns:repeat(2,1fr)}}
