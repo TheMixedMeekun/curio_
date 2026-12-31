@@ -333,3 +333,17 @@ body:has(.curio-welcome-screen) .curio-bottom-nav{display:none}
  .curio-home-quote{padding:17px!important}
  .curio-home-quote h2{font-size:19px!important}
 }
+
+
+/* Illustrated Curio book jackets: distinct scene artwork, consistent book-cover system */
+.curio-illustrated-book{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;min-width:0;border-radius:5px 12px 12px 5px;background:#2E2466;box-shadow:inset 5px 0 0 #ffffff20,5px 8px 18px #05031166}
+.curio-illustrated-book:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0E0B2400 25%,#0E0B2466 62%,#0E0B24e8 100%)}
+.curio-illustrated-book svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.curio-book-cover-copy{position:absolute;z-index:2;left:12px;right:10px;bottom:13px;display:flex;flex-direction:column;gap:6px;text-shadow:0 2px 8px #080516}
+.curio-book-cover-copy small{font:700 8px 'DM Sans',sans-serif;letter-spacing:1.8px;color:#FFC857}
+.curio-book-cover-copy strong{font:700 clamp(14px,2.2vw,21px)/1.08 Georgia,serif;color:#F4F1FF;overflow-wrap:anywhere}
+.curio-book-cover-copy i{font:600 8px 'DM Sans',sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#e7dff8;font-style:normal}
+.rich-read-card .curio-illustrated-book{width:100%;height:auto;aspect-ratio:4/5;border-radius:5px 12px 12px 5px}
+.rich-read-card .rich-cover{display:none}
+.long-reader>.curio-illustrated-book{width:min(100%,300px);margin:18px auto 24px;aspect-ratio:4/5}
+@media(max-width:520px){.curio-book-cover-copy{left:9px;right:8px;bottom:10px}.curio-book-cover-copy strong{font-size:15px}}
