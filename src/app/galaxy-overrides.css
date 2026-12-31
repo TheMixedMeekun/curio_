@@ -153,3 +153,32 @@ body:has(.curio-welcome-screen) .curio-bottom-nav{display:none}
  .reads-experience .reads-spotlight{padding:17px!important}
  .reads-category-results .rich-reads-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Curio editorial post composer */
+.curio-compose-page{min-height:100svh;padding:22px 18px 100px;background:radial-gradient(ellipse at 50% 0%,#282052 0%,#12102c 42%,#0e0b24 100%);color:#f4f1ff}
+.curio-compose-shell{width:min(720px,100%);margin:0 auto}
+.curio-compose-header{display:flex;align-items:center;gap:14px;padding:8px 0 24px;border-bottom:1px solid #ffffff18}
+.curio-compose-header>a{width:40px;height:40px;display:grid;place-items:center;border:1px solid #ffffff22;border-radius:50%;font-size:25px;color:#d9d0eb}
+.curio-compose-header>div{display:grid;gap:4px;flex:1}
+.curio-compose-header small{font-size:9px;letter-spacing:1.8px;color:#b7a1e6;font-weight:700}
+.curio-compose-header strong{font:600 23px Georgia,serif}
+.curio-compose-publish{border:0;border-radius:999px;padding:11px 21px;background:linear-gradient(110deg,#7550ee,#633de0);color:white;font-weight:700;font-size:12px;box-shadow:0 7px 22px #633de044}
+.curio-compose-publish:disabled{opacity:.4}
+.curio-compose-card{margin-top:24px;padding:24px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#211a49,#171333 68%,#13102b);box-shadow:0 20px 60px #05041455}
+.curio-compose-user{display:flex;align-items:center;gap:12px;margin-bottom:27px}
+.curio-compose-user>div{display:grid;gap:4px}
+.curio-compose-user strong{font-size:13px;color:#f7f2ff}
+.curio-compose-user small{font-size:10px;color:#aaa1c2}
+.curio-compose-user .curio-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffc857;color:#20163c;font:20px Georgia,serif}
+.curio-compose-label{font-size:9px;letter-spacing:1.6px;color:#a99acb;font-weight:700;margin-bottom:12px}
+.curio-compose-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:20px}
+.curio-compose-types button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid #ffffff20;border-radius:12px;background:#100e28;color:#c8c0dc;font-size:12px;font-weight:600}
+.curio-compose-types button span{font-size:16px;color:#b79af8}
+.curio-compose-types button.selected{background:#34256e;border-color:#8b6bf0;color:#fff;box-shadow:inset 0 0 0 1px #8b6bf033}
+.curio-compose-card textarea{display:block;width:100%;min-height:250px;resize:vertical;padding:20px 0;border:0;border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16;outline:none;background:transparent;color:#f4efff;font:19px/1.7 Georgia,serif}
+.curio-compose-card textarea::placeholder{color:#817997}
+.curio-compose-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;color:#9d94b4;font-size:10px}
+.curio-compose-bottom p{margin:0;color:#ff9fbd;font-size:11px}
+.curio-compose-guideline{max-width:550px;margin:18px auto;color:#9289aa;font-size:11px;line-height:1.7;text-align:center}
+@media(max-width:520px){.curio-compose-page{padding:12px 15px 95px}.curio-compose-card{margin-top:17px;padding:18px;border-radius:18px}.curio-compose-card textarea{min-height:230px;font-size:18px}.curio-compose-types{gap:7px}.curio-compose-types button{font-size:11px;padding:0 5px}}
